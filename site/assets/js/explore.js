@@ -1335,7 +1335,7 @@ function renderGrowth({ updateUrl = true } = {}) {
     releaseLayer.append(svgElement("rect", { class: "release-label-box", x: boxX, y: boxY, width: releaseBoxWidth, height: releaseBoxHeight }));
     releaseLayer.append(svgElement("rect", { class: "release-label-accent", x: boxX, y: boxY, width: 4, height: releaseBoxHeight }));
     const releaseDate = posterDate.format(new Date(`${explorer.release.date}T00:00:00Z`)).toUpperCase();
-    releaseLayer.append(svgElement("text", { class: "release-label", x: boxX + 16, y: boxY + 25 }, "OMARCHY QUATTRO v4.0.0"));
+    releaseLayer.append(svgElement("text", { class: "release-label", x: boxX + 16, y: boxY + 25 }, "SIGMAOS QUATTRO v4.0.0"));
     releaseLayer.append(svgElement("text", { class: "release-label-meta", x: boxX + 16, y: boxY + 48 }, `${releaseDate} · RELEASE`));
   }
 }

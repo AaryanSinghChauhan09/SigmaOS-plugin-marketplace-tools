@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const marketplaceRepository = "omacom/omarchy-plugin-marketplace";
+const marketplaceRepository = "AaryanSinghChauhan09/sigmaos-plugin-marketplace";
 const catalogWriteGroup = "plugin-catalog-writes";
 const maximumAdmissionDepth = 10;
 const maximumResponseBytes = 1024 * 1024;

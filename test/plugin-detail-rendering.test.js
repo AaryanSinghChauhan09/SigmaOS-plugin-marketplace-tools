@@ -21,7 +21,7 @@ function communityPlugin(overrides = {}) {
     builtIn: false,
     placeholder: false,
     installAvailable: true,
-    installCommand: "omarchy plugin add https://github.com/example/community-plugin.git --enable",
+    installCommand: "sigmaos plugin add https://github.com/example/community-plugin.git --enable",
     installNote: "",
     status: "Available",
     repositoryLayout: "root-plugin",
@@ -53,11 +53,11 @@ test("installable unverified plugin details render exact snapshot and mutable-in
   assert.match(html, /<h2>Install<\/h2>/);
   assert.match(html, /Snapshot unverified:<\/strong> This listed commit has not been verified\./);
   assert.match(html, /Contributor action:<\/strong> Submit the exact listed commit/);
-  assert.match(html, /This Omarchy command clones the repository’s current HEAD\./);
+  assert.match(html, /This SigmaOS command clones the repository’s current HEAD\./);
   assert.doesNotMatch(html, /Manual installation follows the upstream project’s instructions\./);
-  assert.match(html, /href="https:\/\/github\.com\/omacom\/omarchy-plugin-marketplace\/issues\/new\?template=verify-plugin\.yml"/);
-  assert.match(html, /href="https:\/\/github\.com\/omacom\/omarchy-plugin-marketplace\/security\/advisories\/new"/);
-  assert.doesNotMatch(html, /github\.com\/HANCORE-linux\/omarchy-plugin-marketplace/);
+  assert.match(html, /href="https:\/\/github\.com\/AaryanSinghChauhan09\/sigmaos-plugin-marketplace\/issues\/new\?template=verify-plugin\.yml"/);
+  assert.match(html, /href="https:\/\/github\.com\/AaryanSinghChauhan09\/sigmaos-plugin-marketplace\/security\/advisories\/new"/);
+  assert.doesNotMatch(html, /github\.com\/HANCORE-linux\/sigmaos-plugin-marketplace/);
   assert.match(html, /<section class="detail-section security-notice-section" id="security" aria-labelledby="security-notice-title">[\s\S]*<strong id="security-notice-title">Security Notice<\/strong>/);
 });
 
@@ -161,7 +161,7 @@ test("manual setup plugin details render the manual-install security context", (
   assert.match(html, /<strong>Manual setup<\/strong>/);
   assert.match(html, /Snapshot unverified:<\/strong> This listed commit has not been verified\./);
   assert.match(html, /Manual installation follows the upstream project’s instructions\./);
-  assert.doesNotMatch(html, /This Omarchy command clones the repository’s current HEAD\./);
+  assert.doesNotMatch(html, /This SigmaOS command clones the repository’s current HEAD\./);
 });
 
 test("verified plugin details render only the exact verified snapshot", () => {
@@ -260,7 +260,7 @@ test("detail checks fail closed when current commit metadata is invalid", () => 
 test("compatibility failures override stale manual status and install commands", () => {
   const html = render({
     installAvailable: false,
-    installCommand: "omarchy plugin add https://github.com/example/stale.git --enable",
+    installCommand: "sigmaos plugin add https://github.com/example/stale.git --enable",
     installNote: "The latest compatibility check failed.",
     status: "Manual setup",
     upstreamCheckStatus: "failed",
@@ -316,9 +316,9 @@ test("community plugin author links to the marketplace author filter", () => {
 test("built-in plugin author renders as plain text", () => {
   const html = render({
     builtIn: true,
-    repo: "https://github.com/basecamp/omarchy",
+    repo: "https://github.com/basecamp/sigmaos",
     sourceType: "builtin",
-    officialCommand: "omarchy plugin enable example.community-plugin",
+    officialCommand: "sigmaos plugin enable example.community-plugin",
     officialCommandLabel: "Enable plugin",
   });
 

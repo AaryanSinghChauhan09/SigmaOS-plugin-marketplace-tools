@@ -25,7 +25,7 @@
 }
 
 @font-face {
-  font-family: "Omarchy Engagement Icons";
+  font-family: "SigmaOS Engagement Icons";
   src: url("../fonts/engagement-icons.woff2?v=20260816-02") format("woff2");
   font-display: block;
   font-style: normal;
@@ -53,7 +53,7 @@
   --heading: var(--text);
 }
 
-/* Omarchy site themes, generated from the omarchy.org palettes and mapped onto the marketplace tokens. */
+/* SigmaOS site themes, generated from the sigmaos.org palettes and mapped onto the marketplace tokens. */
 :root[data-theme="tokyo-night"] {
   color-scheme: dark;
   --bg: #1a1b26;
@@ -1131,7 +1131,7 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
 .toast.show { opacity: 1; transform: none; }
 .catalog-show-all .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
 
-/* Marketplace structure inspired by omarchy-theme-website, rendered in the docs visual system */
+/* Marketplace structure inspired by sigmaos-theme-website, rendered in the docs visual system */
 .marketplace-page { min-width: 0; }
 .market-header {
   position: sticky;
@@ -1582,7 +1582,7 @@ html:has(.preview-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; 
 .social-glyph { color: var(--accent); transform: translateY(-1px); }
 span.social-glyph {
   display: inline-grid; width: 13px; height: 13px;
-  font-family: "Omarchy Engagement Icons"; font-size: 14px; font-weight: 500;
+  font-family: "SigmaOS Engagement Icons"; font-size: 14px; font-weight: 500;
   line-height: 1; place-items: center;
 }
 svg.social-glyph { display: block; width: 14px; height: 14px; flex: none; fill: currentColor; stroke: none; }
@@ -1605,7 +1605,7 @@ svg.social-glyph { display: block; width: 14px; height: 14px; flex: none; fill: 
 .engagement-visual { gap: 5px; }
 .engagement-glyph {
   display: inline-grid; width: 13px; height: 13px; color: var(--faint);
-  font-family: "Omarchy Engagement Icons"; font-size: 14px; font-weight: 500;
+  font-family: "SigmaOS Engagement Icons"; font-size: 14px; font-weight: 500;
   line-height: 1; place-items: center; transform: translateY(-1px);
 }
 .engagement-copy-icon { width: 13px; height: 13px; color: var(--faint); }
@@ -2048,11 +2048,11 @@ svg.social-glyph { display: block; width: 14px; height: 14px; flex: none; fill: 
   position: relative; display: grid; flex: 1; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); grid-auto-rows: max-content;
   align-content: start; gap: 1px; border-top: 1px solid var(--line); overflow: hidden; background: var(--panel);
 }
-/* Omarchy wordmark (brand kit) shows through wherever tiles do not cover the grid. */
+/* SigmaOS wordmark (brand kit) shows through wherever tiles do not cover the grid. */
 .split-grid::after {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--line-strong); opacity: .7;
-  -webkit-mask: url("../img/omarchy-wordmark.svg") center / 80% auto no-repeat;
-  mask: url("../img/omarchy-wordmark.svg") center / 80% auto no-repeat;
+  -webkit-mask: url("../img/sigmaos-wordmark.svg") center / 80% auto no-repeat;
+  mask: url("../img/sigmaos-wordmark.svg") center / 80% auto no-repeat;
 }
 .split-grid.is-full::after { display: none; }
 .split-tile {

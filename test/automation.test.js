@@ -142,7 +142,7 @@ function mixHex(foreground, background, foregroundWeight) {
 }
 
 function submissionBody({
-  repo = "https://github.com/example/omarchy-plugin.git",
+  repo = "https://github.com/example/sigmaos-plugin.git",
   category = "Developer Tools",
   tags = "Launcher, Quickshell, Quickshell",
   suggestedTag = "_No response_",
@@ -229,8 +229,8 @@ function assertTagProjectionMatchesRegistry(registry, catalog, tag) {
 
 test("GitHub repository URLs are normalized and restricted", () => {
   assert.deepEqual(
-    parseGitHubRepository("https://github.com/example/omarchy-plugin.git"),
-    { owner: "example", repository: "omarchy-plugin", slug: "example/omarchy-plugin" }
+    parseGitHubRepository("https://github.com/example/sigmaos-plugin.git"),
+    { owner: "example", repository: "sigmaos-plugin", slug: "example/sigmaos-plugin" }
   );
   assert.throws(() => parseGitHubRepository("http://github.com/example/plugin"), /Only public HTTPS/);
   assert.throws(() => parseGitHubRepository("https://gitlab.com/example/plugin"), /Only public HTTPS/);
@@ -371,7 +371,7 @@ test("direct search handles standalone punctuation in plugin names", () => {
 
 test("short searches use Unicode-aware word prefixes", () => {
   assert.equal(matchesDirectSearch("农历", {
-    primaryText: "Lunar Calendar io.github.tuthan.omarchy-lunar-calendar",
+    primaryText: "Lunar Calendar io.github.tuthan.sigmaos-lunar-calendar",
     searchText: "East Asian Lunar Calendar (Lịch Âm / 农历)",
   }), true);
   assert.equal(matchesDirectSearch("全部", {
@@ -442,7 +442,7 @@ test("dotted searches match complete plugin IDs beyond the host namespace", () =
 
 test("search ignores diacritics on both sides of the comparison", () => {
   const context = pluginSearchContext({
-    id: "robertlindomar.omarchy-ptbr.clock",
+    id: "robertlindomar.sigmaos-ptbr.clock",
     name: "Relógio",
     description: "Notificações e café für Müller",
     tags: ["system"],
@@ -469,12 +469,12 @@ test("search relevance ranks exact names and IDs before prefixes and other match
   const context = (name, id) => pluginSearchContext({ name, id, tags: [] });
   const archy = context("Archy", "io.github.example.archy");
   const archyBar = context("Archy Bar", "example.archy-bar");
-  const omarchyClock = context("Omarchy Clock", "example.clock");
+  const sigmaosClock = context("SigmaOS Clock", "example.clock");
   const unrelatedName = context("Weather", "example.weather");
   assert.equal(searchRelevanceTier(archy, "archy"), 0);
   assert.equal(searchRelevanceTier(archy, "io.github.example.archy"), 0);
   assert.equal(searchRelevanceTier(archyBar, "archy"), 1);
-  assert.equal(searchRelevanceTier(omarchyClock, "archy"), 2);
+  assert.equal(searchRelevanceTier(sigmaosClock, "archy"), 2);
   assert.equal(searchRelevanceTier(unrelatedName, "archy"), 3);
   assert.equal(searchRelevanceTier(archy, ""), 0);
   assert.equal(searchRelevanceTier(context("Müller Notes", "example.notes"), "muller notes"), 0);
@@ -506,7 +506,7 @@ test("inline completion accepts genuine plugin, tag, and author prefixes", () =>
 test("committed text terms match hyphenated and joined spellings", () => {
   const codexBar = {
     primaryText: "CodexBar codexbar ai",
-    searchText: "CodexBar Every AI coding limit in one Omarchy panel ai",
+    searchText: "CodexBar Every AI coding limit in one SigmaOS panel ai",
   };
   const nightLight = {
     primaryText: "Night Light nightlight system",
@@ -1313,7 +1313,7 @@ test("Kids catalog filtering uses only the exact controlled taxonomy", () => {
 
 test("Bar catalog filtering covers bar replacements and bar modifiers, not bar widgets", () => {
   for (const plugin of [
-    { id: "omarchy.bar", name: "Bar", category: "Bars", kind: "Bar", tags: ["bar"] },
+    { id: "sigmaos.bar", name: "Bar", category: "Bars", kind: "Bar", tags: ["bar"] },
     { id: "example.custom", name: "Custom", category: "Bar", tags: [] },
     { id: "example.glass", name: "Glass", category: "Widgets", kind: "Bar", tags: [] },
     { id: "example.glass", name: "Glass", category: "Widgets", kind: "  BAR ", tags: [] },
@@ -1321,7 +1321,7 @@ test("Bar catalog filtering covers bar replacements and bar modifiers, not bar w
     { id: "henri.hide-bar-on-fullscreen", name: "Hide Bar on Video Fullscreen", category: "Desktop", kind: "Service", tags: ["bar"] },
     { id: "fixlixpender.bar-color", name: "Bar Color", category: "Appearance", kind: "Bar widget", tags: ["hyprland"] },
     { id: "floating-waybar", name: "Floating Waybar", category: "Appearance", kind: "Bar", tags: ["quickshell"] },
-    { id: "kc.omarchy-menubar-manager", name: "Omarchy Menubar Manager", category: "Appearance", kind: "Bar widget", tags: ["bar"] },
+    { id: "kc.sigmaos-menubar-manager", name: "SigmaOS Menubar Manager", category: "Appearance", kind: "Bar widget", tags: ["bar"] },
   ]) {
     assert.equal(matchesBarTaxonomy(plugin), true, plugin.name);
   }
@@ -1331,7 +1331,7 @@ test("Bar catalog filtering covers bar replacements and bar modifiers, not bar w
     {},
     "Bar",
     { id: "felixzsh.codexbar", name: "CodexBar", category: "Widgets", kind: "Bar widget", tags: ["ai", "bar"] },
-    { id: "gennaro.hwmon", name: "HW Monitor", category: "Widgets", kind: "Bar widget", tags: ["bar", "quickshell"], description: "Sparkline panel for the Omarchy bar." },
+    { id: "gennaro.hwmon", name: "HW Monitor", category: "Widgets", kind: "Bar widget", tags: ["bar", "quickshell"], description: "Sparkline panel for the SigmaOS bar." },
     { id: "io.github.austindixson.touchbar", name: "Touch Bar", category: "Hardware", kind: "Service", tags: ["hyprland"] },
     { id: "gurvindersingh-web.system-stats", name: "System Stats (Waybar Style)", category: "Hardware", kind: "Bar widget", tags: ["bar"] },
     { id: "sportsbar", name: "Sportsbar", category: "Widgets", kind: "Bar widget", tags: ["bar", "media"] },
@@ -1345,7 +1345,7 @@ test("Bar catalog filtering covers bar replacements and bar modifiers, not bar w
   }
 
   const totals = catalogCategoryTotals([
-    { id: "omarchy.bar", name: "Bar", category: "Bars", kind: "Bar", tags: ["bar"] },
+    { id: "sigmaos.bar", name: "Bar", category: "Bars", kind: "Bar", tags: ["bar"] },
     { id: "ericvrp.bar-autohide", name: "Bar Autohide", category: "Appearance", kind: "Service", tags: ["bar"] },
     { id: "felixzsh.codexbar", name: "CodexBar", category: "Widgets", kind: "Bar widget", tags: ["ai", "bar"] },
   ]);
@@ -1372,7 +1372,7 @@ test("VPN catalog filtering requires exact category, VPN identity, or security-s
     { id: "example.client", name: "Private connection", tags: ["vpn"] },
     { id: "local.warp", name: "Cloudflare WARP", tags: ["security"] },
     { id: "io.github.justspica.omaguard", name: "Omaguard", tags: ["bar", "quickshell", "security"], description: "Mullvad VPN state, connection, and server switching." },
-    { id: "ecylmz.omarchy-tunnel", name: "Omarchy Tunnel", tags: ["bar", "quickshell", "security"], description: "A WireGuard VPN manager with connect controls and tunnel status." },
+    { id: "ecylmz.sigmaos-tunnel", name: "SigmaOS Tunnel", tags: ["bar", "quickshell", "security"], description: "A WireGuard VPN manager with connect controls and tunnel status." },
     { id: "jaabell.sshuttledeck", name: "SSHuttleDeck", tags: ["bar", "security", "quickshell"], description: "An SSH VPN tunnel launcher." },
     { id: "example.tunnel", name: "Tunnel", tags: ["security"], description: "VPN connection control." },
     { id: "example.tunnel", name: "Tunnel", tags: ["security"], description: "WireGuard connection control." },
@@ -1479,11 +1479,11 @@ test("entry modules and their shared dependency use one cache key", async () => 
     .map((html) => html.match(/favicon\.svg\?v=([^"']+)/)?.[1]);
   assert.ok(faviconKeys.every(Boolean));
   assert.equal(new Set(faviconKeys).size, 1);
-  assert.match(files.index, /<title>Browse Plugins \| Omarchy Plugins<\/title>/);
+  assert.match(files.index, /<title>Browse Plugins \| SigmaOS Plugins<\/title>/);
   for (const page of [files.index, files.plugin, files.publish, files.develop, files.explore]) {
-    assert.doesNotMatch(page, /omarchy-brand-(?:action|logo)/);
+    assert.doesNotMatch(page, /sigmaos-brand-(?:action|logo)/);
   }
-  assert.match(files.index, /Browse community-built plugins for <a href="https:\/\/omarchy\.org\/"[^>]*>Omarchy Quattro<\/a>/);
+  assert.match(files.index, /Browse community-built plugins for <a href="https:\/\/sigmaos\.org\/"[^>]*>SigmaOS Quattro<\/a>/);
   assert.equal((files.index.match(/href="develop\.html"/g) || []).length, 2);
   assert.equal((files.index.match(/href="explore\.html"/g) || []).length, 2);
   assert.match(files.index, /class="market-hero-actions"[\s\S]*Browse plugins[\s\S]*href="develop\.html">Develop a plugin[\s\S]*Publish a plugin/);
@@ -1500,21 +1500,21 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.index, /<\/nav>\s*<div id="catalog-view-toggle" class="catalog-view-toggle" hidden>\s*<button id="catalog-view-button" class="catalog-view-button" type="button" aria-controls="plugin-grid" aria-expanded="false">[\s\S]*id="catalog-view-label">Browse all plugins<[\s\S]*<span id="catalog-result-status" class="sr-only" role="status" aria-live="polite"><\/span>/);
   assert.doesNotMatch(files.index, /id="plugin-grid"[^>]*aria-live|id="page-announcement"|id="catalog-view-announcement"/);
   assert.match(files.index, /<div id="catalog-view-dock" class="catalog-view-dock" hidden>\s*<button id="catalog-view-dock-button" type="button">\s*<span id="catalog-view-dock-status">Showing all plugins<\/span>\s*<span class="catalog-view-dock-action">Show 9 per page/);
-  assert.match(files.index, /class="footer-status-link footer-maintainer"[\s\S]*<div class="footer-resource-links">[\s\S]*class="footer-status-link" href="https:\/\/github\.com\/omacom\/omarchy-plugin-marketplace\/blob\/main\/LICENSE"[\s\S]*MIT LICENSE[\s\S]*class="footer-status-link" href="https:\/\/github\.com\/omacom\/omarchy-plugin-marketplace"[\s\S]*GITHUB/);
+  assert.match(files.index, /class="footer-status-link footer-maintainer"[\s\S]*<div class="footer-resource-links">[\s\S]*class="footer-status-link" href="https:\/\/github\.com\/AaryanSinghChauhan09\/sigmaos-plugin-marketplace\/blob\/main\/LICENSE"[\s\S]*MIT LICENSE[\s\S]*class="footer-status-link" href="https:\/\/github\.com\/AaryanSinghChauhan09\/sigmaos-plugin-marketplace"[\s\S]*GITHUB/);
   assert.match(files.readme, /## License\s+\[MIT License\]\(LICENSE\) · \[Marketplace and third-party rights notice\]\(NOTICE\.md\)\s*$/);
   assert.match(files.notice, /The \[MIT License\]\(LICENSE\) applies only to original source code and associated documentation authored for this marketplace/);
   assert.match(files.notice, /does not grant rights to plugin code, repositories, names, trademarks, logos, screenshots, previews, or other third-party content/);
   assert.match(files.notice, /The marketplace relies on each submitter's rights confirmation\. A listing does not transfer ownership, verify third-party rights, or imply endorsement/);
   assert.match(files.notice, /If you believe a listing or asset infringes your rights,[\s\S]*issues\/new\?template=rights-request\.yml/);
   assert.match(files.readme, /## Engagement Metrics[\s\S]*anonymous aggregate detail views, successful command copies, and hearts[\s\S]*not downloads, installations, unique people, verified votes, rankings, or security signals/);
-  assert.match(files.engagementJs, /https:\/\/api\.omarchyplugins\.com\/v1/);
+  assert.match(files.engagementJs, /https:\/\/api\.sigmaosplugins\.com\/v1/);
   assert.match(files.engagementJs, /cache: "no-store",\s*credentials: "omit"/);
   assert.doesNotMatch(files.engagementJs, /Authorization|Bearer|apiKey|apiToken/);
   assert.match(files.app, /<svg class="social-glyph star-glyph" viewBox="0 0 14 14" aria-hidden="true">/);
   assert.match(files.sharedJs, /<span class="engagement-glyph" aria-hidden="true"><\/span>/);
   assert.match(files.sharedJs, /<span class="social-glyph heart-glyph" data-heart-glyph aria-hidden="true"><\/span>/);
   assert.deepEqual(new Set(`${files.app}${files.sharedJs}`.match(/[-]/g)), new Set(["", ""]));
-  assert.match(files.style, /@font-face \{[\s\S]*font-family: "Omarchy Engagement Icons";[\s\S]*engagement-icons\.woff2\?v=20260816-02/);
+  assert.match(files.style, /@font-face \{[\s\S]*font-family: "SigmaOS Engagement Icons";[\s\S]*engagement-icons\.woff2\?v=20260816-02/);
   assert.equal(files.engagementFont.subarray(0, 4).toString("ascii"), "wOF2");
   assert.ok(files.engagementFont.byteLength > 1000 && files.engagementFont.byteLength < 10_000);
   assert.match(files.engagementFontLicense, /SIL OPEN FONT LICENSE Version 1\.1/);
@@ -1566,14 +1566,14 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.index, /id="search-terms"[^>]*aria-label="Active search terms"/);
   assert.match(files.index, /id="search-suggestions"[\s\S]*role="listbox"/);
   assert.match(files.index, /id="search-fish-preview"/);
-  const securityReportUrl = "https://github.com/omacom/omarchy-plugin-marketplace/security/advisories/new";
-  const verificationRequestUrl = "https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml";
+  const securityReportUrl = "https://github.com/AaryanSinghChauhan09/sigmaos-plugin-marketplace/security/advisories/new";
+  const verificationRequestUrl = "https://github.com/AaryanSinghChauhan09/sigmaos-plugin-marketplace/issues/new?template=verify-plugin.yml";
   assert.ok(files.pluginJs.includes(`const securityReportUrl = "${securityReportUrl}";`));
   assert.ok(files.pluginJs.includes(`const verificationRequestUrl = "${verificationRequestUrl}";`));
   const longSecurityNoticeStart = "Community plugins are developed and maintained by independent third parties.";
   const expectedSecurityNotice = [
     "Community plugins are developed and maintained by independent third parties. They execute as unsandboxed code and may access or modify files, settings, credentials, network resources, or other parts of your system according to their implementation and permissions.",
-    "The Marketplace performs limited automated checks on the identified plugin commit and may conduct manual review. These checks are not a security audit, certification, endorsement, or guarantee that a plugin is safe, secure, error-free, or suitable for a particular purpose. Upstream code may change after review unless the installed version is explicitly pinned to the reviewed commit. Current Omarchy marketplace install and update commands clone mutable upstream HEAD and are not verification-bound.",
+    "The Marketplace performs limited automated checks on the identified plugin commit and may conduct manual review. These checks are not a security audit, certification, endorsement, or guarantee that a plugin is safe, secure, error-free, or suitable for a particular purpose. Upstream code may change after review unless the installed version is explicitly pinned to the reviewed commit. Current SigmaOS marketplace install and update commands clone mutable upstream HEAD and are not verification-bound.",
     `Before installation, review the plugin’s source code, requested capabilities, dependencies, and installation and removal instructions. Report suspected malicious or compromised plugins immediately through the [private security report form](${securityReportUrl}). The Marketplace may suspend or remove listings while concerns are investigated.`,
     "Nothing in this notice excludes or limits liability where exclusion or limitation is prohibited by applicable law.",
   ].join(" ");
@@ -1586,10 +1586,10 @@ test("entry modules and their shared dependency use one cache key", async () => 
     .replace(/\s+/g, " ")
     .trim();
   assert.equal(securityNotice, expectedSecurityNotice);
-  assert.doesNotMatch(files.readme, /^## Disclaimer$|Omarchy Plugins is an independent community project and is not affiliated with, sponsored by, or endorsed by Omarchy or 37signals\./m);
+  assert.doesNotMatch(files.readme, /^## Disclaimer$|SigmaOS Plugins is an independent community project and is not affiliated with, sponsored by, or endorsed by SigmaOS or 37signals\./m);
   assert.doesNotMatch(files.readme, /report suspicious plugins ASAP/);
   assert.match(files.security, /private vulnerability reporting form[\s\S]*security\/advisories\/new[\s\S]*Do not disclose credentials, exploit details, personal information, or other sensitive material in a public issue[\s\S]*may suspend or remove a listing/);
-  assert.match(files.plugin, /<title>Plugin Details \| Omarchy Plugins<\/title>/);
+  assert.match(files.plugin, /<title>Plugin Details \| SigmaOS Plugins<\/title>/);
   assert.match(files.plugin, /class="skip-link" href="#plugin-detail"/);
   assert.match(files.plugin, /id="aside-verification-link" href="#verification" hidden>Verification status<\/a>[\s\S]*id="aside-security-link" href="#security" hidden>Security Notice<\/a>[\s\S]*href="#terms">Terms of Use<\/a>/);
   assert.match(files.plugin, /id="mobile-install-link" href="#install" data-section-ids="install verification security">Install<\/a>/);
@@ -1609,7 +1609,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.doesNotMatch(files.pluginJs, /update-plugin\.yml/);
   assert.match(files.pluginJs, /security\/advisories\/new/);
   assert.match(files.pluginJs, /const displayedInstallNote = installAvailable && plugin\.repositoryLayout === "root-plugin"\s*\? ""[\s\S]*const installNote = displayedInstallNote\s*\? `<p class="install-note">\$\{escapeHtml\(displayedInstallNote\)\}<\/p>`\s*:\s*""/);
-  assert.doesNotMatch(files.pluginJs, /Mutable upstream installation|Omarchy clones the current upstream repository, validates it locally/);
+  assert.doesNotMatch(files.pluginJs, /Mutable upstream installation|SigmaOS clones the current upstream repository, validates it locally/);
   assert.match(files.pluginJs, /function safeGitHubWebUrl\(value\)[\s\S]*url\.protocol !== "https:"[\s\S]*url\.hostname !== "github\.com"[\s\S]*return url\.href/);
   assert.match(files.pluginJs, /const repositoryReleaseUrl = safeGitHubWebUrl\(plugin\.repositoryRelease\?\.url\)[\s\S]*plugin\.repositoryRelease\?\.tag && repositoryReleaseUrl[\s\S]*: "No release tag"/);
   assert.match(files.pluginJs, /<dt>Last checked<\/dt>[\s\S]*<dt>Last known release<\/dt><dd>\$\{repositoryRelease\}<\/dd>[\s\S]*\$\{check\.commitLabel\}/);
@@ -1620,21 +1620,21 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.pluginJs, /const targetId = currentHashId\(\);[\s\S]*let allowDeferredScroll = true;[\s\S]*currentHashId\(\) !== targetId[\s\S]*pointerdown[\s\S]*wheel[\s\S]*touchstart[\s\S]*keydown/);
   assert.equal(files.pluginJs.includes(longSecurityNoticeStart), false);
   assert.doesNotMatch(files.pluginJs, /id="trust"|Trust & source|trust-source-note|report suspicious plugins immediately/);
-  assert.match(files.publish, /<title>Publish a Plugin \| Omarchy Plugins<\/title>/);
+  assert.match(files.publish, /<title>Publish a Plugin \| SigmaOS Plugins<\/title>/);
   assert.match(files.publish, /class="skip-link" href="#main-content"/);
   assert.match(files.publish, /href="develop\.html">Development guide<\/a>/);
-  assert.match(files.develop, /<title>Develop a Plugin \| Omarchy Plugins<\/title>/);
+  assert.match(files.develop, /<title>Develop a Plugin \| SigmaOS Plugins<\/title>/);
   assert.match(files.develop, /class="skip-link" href="#main-content"/);
-  assert.match(files.develop, /omarchy plugin clone omarchy\.clock --edit/);
+  assert.match(files.develop, /sigmaos plugin clone sigmaos\.clock --edit/);
   assert.doesNotMatch(files.develop, /id="requirements"|href="#requirements"|<h2>Requirements<\/h2>/);
   assert.doesNotMatch(files.develop, /id="share"|href="#share"|<h2>Prepare to Share<\/h2>/);
   assert.match(
     files.develop,
-    /<h2>Clone a Built-in Plugin<\/h2>[\s\S]*Match the runtime contract[\s\S]*Expect an immediate switch[\s\S]*omarchy plugin clone omarchy\.clock --edit[\s\S]*On success, the command prints the new plugin ID/,
+    /<h2>Clone a Built-in Plugin<\/h2>[\s\S]*Match the runtime contract[\s\S]*Expect an immediate switch[\s\S]*sigmaos plugin clone sigmaos\.clock --edit[\s\S]*On success, the command prints the new plugin ID/,
   );
   assert.match(
     files.develop,
-    /<div class="callout"><strong>Keep the clone ID while developing\.<\/strong><p>Use the exact ID printed by the command, such as <code class="inline-code" translate="no">yourname\.clock<\/code>, in every development example below\. Saved changes reload automatically\. Force discovery only when needed:<\/p><code class="inline-code callout-command" translate="no" tabindex="0" role="region" aria-label="Plugin discovery command">omarchy-shell shell rescanPlugins<\/code><p>Choose the permanent namespaced ID before publishing\.<\/p><\/div>\s*<p class="official-reference">Browse the/,
+    /<div class="callout"><strong>Keep the clone ID while developing\.<\/strong><p>Use the exact ID printed by the command, such as <code class="inline-code" translate="no">yourname\.clock<\/code>, in every development example below\. Saved changes reload automatically\. Force discovery only when needed:<\/p><code class="inline-code callout-command" translate="no" tabindex="0" role="region" aria-label="Plugin discovery command">sigmaos-shell shell rescanPlugins<\/code><p>Choose the permanent namespaced ID before publishing\.<\/p><\/div>\s*<p class="official-reference">Browse the/,
   );
   assert.match(
     files.develop,
@@ -1653,7 +1653,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.equal((files.develop.match(/class="tree-branch" aria-hidden="true"><\/span>/g) || []).length, 5);
   assert.doesNotMatch(files.develop, /class="tree-branch"[^>]*>[├└]──/);
   assert.match(files.develop, /<h2>Implement the Bar and Panel<\/h2>/);
-  assert.match(files.develop, /"omarchy"<\/span>: \{ <span class="syntax-key">"clonedFrom"<\/span>: <span class="syntax-string">"omarchy\.clock"<\/span> \}/);
+  assert.match(files.develop, /"sigmaos"<\/span>: \{ <span class="syntax-key">"clonedFrom"<\/span>: <span class="syntax-string">"sigmaos\.clock"<\/span> \}/);
   assert.doesNotMatch(files.develop, /panel alternative|yourname\.panel|Quickshell\.Wayland/);
   const decodeCopyValue = (value) => value
     .replaceAll("&#10;", "\n")
@@ -1717,7 +1717,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.deepEqual(exampleManifest.kinds, ["bar-widget"]);
   assert.deepEqual(exampleManifest.entryPoints, { barWidget: "BarWidget.qml" });
   assert.equal(exampleManifest.license, "MIT");
-  assert.equal(Object.hasOwn(exampleManifest, "omarchy"), false);
+  assert.equal(Object.hasOwn(exampleManifest, "sigmaos"), false);
   assert.match(exampleFiles["BarWidget.qml"], /moduleName: "io\.github\.yourname\.custom-clock"/);
   assert.match(exampleFiles["BarWidget.qml"], /source: Qt\.resolvedUrl\("Panel\.qml"\)/);
   const assertBarWidgetLifecycle = (source) => {
@@ -1746,9 +1746,9 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assertPanelLifecycle(developmentPanel);
   assertPanelLifecycle(exampleFiles["Panel.qml"]);
   assert.match(exampleFiles["Panel.qml"], /moduleName: "io\.github\.yourname\.custom-clock"/);
-  assert.match(exampleFiles["README.md"], /omarchy plugin add https:\/\/github\.com\/yourname\/custom-clock\.git --enable/);
+  assert.match(exampleFiles["README.md"], /sigmaos plugin add https:\/\/github\.com\/yourname\/custom-clock\.git --enable/);
   assert.match(exampleFiles["README.md"], /Click the clock to open or close the details panel/);
-  assert.match(exampleFiles["README.md"], /omarchy plugin remove io\.github\.yourname\.custom-clock/);
+  assert.match(exampleFiles["README.md"], /sigmaos plugin remove io\.github\.yourname\.custom-clock/);
   assert.match(
     exampleFiles.LICENSE,
     /Copyright \(c\) David Heinemeier Hansson\nCopyright \(c\) 2026 Your name/,
@@ -1756,7 +1756,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   const troubleshooting = files.develop.match(/<section class="docs-section" id="troubleshooting">([\s\S]*?)<\/section>/)?.[1] || "";
   assert.match(troubleshooting, /class="check-list troubleshooting-list"/);
   assert.doesNotMatch(troubleshooting, /<small>|<strong><code>/);
-  assert.match(troubleshooting, /<code class="inline-code" translate="no">~\/\.config\/omarchy\/plugins\/<\/code>/);
+  assert.match(troubleshooting, /<code class="inline-code" translate="no">~\/\.config\/sigmaos\/plugins\/<\/code>/);
   for (const [pageName, html] of [["develop", files.develop], ["publish", files.publish]]) {
     assert.doesNotMatch(html, /<span class="inline-code"/, `${pageName} legacy inline-code span`);
     const proseWithCode = [...html.matchAll(/<(p|small|strong)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/g)]
@@ -1770,7 +1770,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   }
   assert.match(files.develop, /Both files belong to one <code class="inline-code" translate="no">bar-widget<\/code> plugin\./);
   assert.match(files.publish, /Valid <code class="inline-code" translate="no">manifest\.json<\/code> in the repository root/);
-  assert.match(files.develop, /omarchy plugin validate/);
+  assert.match(files.develop, /sigmaos plugin validate/);
   assert.match(files.develop, /qs log -p/);
   assert.doesNotMatch(files.develop, /<script[^>]+src=["']https?:/);
   assert.match(files.index, /<h2 id="recent-title"><button id="recent-tab-landed"[^>]*data-recent-feed="landed" aria-pressed="true">JUST LANDED<\/button><\/h2>\s*<button id="recent-tab-updated"[^>]*data-recent-feed="updated" aria-pressed="false">JUST UPDATED<\/button>/);
@@ -1838,7 +1838,7 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.equal((files.publish.match(/class="docs-section"/g) || []).length, 3);
   assert.match(files.publish, /<details class="manifest-reference">/);
   assert.doesNotMatch(files.publish, /id="review"|class="review-flow"|step-number">04/);
-  assert.match(files.pluginJs, /document\.title = `\$\{plugin\.name\} \| Omarchy Plugins`/);
+  assert.match(files.pluginJs, /document\.title = `\$\{plugin\.name\} \| SigmaOS Plugins`/);
   assert.match(files.pluginJs, /<section class="listing-checks" aria-labelledby="listing-checks-title">/);
   assert.match(files.pluginJs, /sectionSelector: "#detail-content \.plugin-detail-article > \[id\]"/);
   assert.match(files.pluginJs, /Compatibility[\s\S]*Last checked[\s\S]*check\.commitLabel[\s\S]*snapshotVerified \? "Verified snapshot" : "Listing snapshot"[\s\S]*Branch[\s\S]*Upstream changes/);
@@ -2152,14 +2152,14 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(styles, /\.plugin-author button \{[\s\S]*z-index: 3/);
   assert.match(styles, /\.plugin-author button \{[\s\S]*min-height: 24px/);
   assert.match(styles, /\.plugin-author button:hover, \.plugin-author button:focus-visible \{ color: var\(--accent\); \}/);
-  assert.match(files.index, /Browse community-built plugins for <a href="https:\/\/omarchy\.org\/"[^>]*>Omarchy Quattro<\/a>/);
+  assert.match(files.index, /Browse community-built plugins for <a href="https:\/\/sigmaos\.org\/"[^>]*>SigmaOS Quattro<\/a>/);
   for (const page of [files.index, files.explore]) {
     assert.match(page, /class="footer-status"/);
-    assert.match(page, /HANCORE[\s\S]*<a class="footer-wordmark-link" href="https:\/\/omarchy\.org\/"[^>]*aria-label="Visit Omarchy">[\s\S]*<img src="assets\/img\/omarchy-wordmark\.png" alt="" width="656" height="192">\s*<\/a>[\s\S]*GITHUB/);
-    assert.doesNotMatch(page, /omarchy-footer(?:-still)?\.svg/);
+    assert.match(page, /HANCORE[\s\S]*<a class="footer-wordmark-link" href="https:\/\/sigmaos\.org\/"[^>]*aria-label="Visit SigmaOS">[\s\S]*<img src="assets\/img\/sigmaos-wordmark\.png" alt="" width="656" height="192">\s*<\/a>[\s\S]*GITHUB/);
+    assert.doesNotMatch(page, /sigmaos-footer(?:-still)?\.svg/);
     assert.equal((page.match(/<span>PLUGIN MARKETPLACE<\/span>/g) || []).length, 1);
   }
-  assert.doesNotMatch(styles, /omarchy-brand-(?:action|logo)/);
+  assert.doesNotMatch(styles, /sigmaos-brand-(?:action|logo)/);
   assert.match(styles, /\.footer-wordmark-link \{ display: block; border: 0; background: transparent; line-height: 0; \}/);
   assert.match(styles, /\.footer-wordmark-link img \{[\s\S]*width: 82px; height: 24px;[\s\S]*image-rendering: pixelated;/);
   assert.match(styles, /\.footer-wordmark-link:hover img \{ filter: brightness\(1\.15\); \}/);
@@ -2167,8 +2167,8 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.doesNotMatch(`${files.app}${files.exploreJs}${styles}`, /FooterWordmarkDecrypt|footer-wordmark-decrypt|is-decrypting/);
   assert.match(styles, /\.footer-status::before \{[\s\S]*background: linear-gradient/);
   assert.match(styles, /\.footer-status::after \{[\s\S]*background: var\(--accent\); content: "";/);
-  assert.doesNotMatch(files.index, /Independent community project\. Not affiliated with, sponsored by, or endorsed by Omarchy or 37signals\./);
-  assert.doesNotMatch(files.explore, /Independent community project\. Not affiliated with, sponsored by, or endorsed by Omarchy or 37signals\./);
+  assert.doesNotMatch(files.index, /Independent community project\. Not affiliated with, sponsored by, or endorsed by SigmaOS or 37signals\./);
+  assert.doesNotMatch(files.explore, /Independent community project\. Not affiliated with, sponsored by, or endorsed by SigmaOS or 37signals\./);
   assert.doesNotMatch(files.index, /footer-tech-canvas|footer-project-canvas/);
   assert.doesNotMatch(files.app, /setupHancoreAsciiHover|setupFooterAsciiField/);
 });
@@ -2208,9 +2208,9 @@ test("site themes stay consistent between the theme list, stylesheet, previews, 
   const storage = { setItem: (key, value) => stored.set(key, value), getItem: (key) => stored.get(key) };
   assert.equal(applyTheme("kanagawa", { root: root2, storage }).id, "kanagawa");
   assert.equal(root2.dataset.theme, "kanagawa");
-  assert.equal(stored.get("omarchy-theme"), "kanagawa");
+  assert.equal(stored.get("sigmaos-theme"), "kanagawa");
   assert.equal(applyTheme("unknown", { root: root2, storage, persist: false }).id, defaultThemeId);
-  assert.equal(stored.get("omarchy-theme"), "kanagawa");
+  assert.equal(stored.get("sigmaos-theme"), "kanagawa");
   for (const page of ["index", "explore", "plugin", "develop", "publish"]) {
     const html = await readFile(new URL(`site/${page}.html`, root), "utf8");
     assert.match(html, /\/\^\[a-z0-9-\]\{1,32\}\$\/\.test\(t\|\|""\)\?t:"dark"/);
@@ -2303,11 +2303,11 @@ test("split view keeps the original card and adds tiles with an overall rank", a
   assert.match(app, /function catalogRanks\(\) \{\s*const key = `\$\{state\.plugins\.length\}:\$\{engagementVersion\}`;[\s\S]*engagementRanks\(rankedPlugins\(\), state\.engagement\)/);
   assert.doesNotMatch(app, /engagementRanks\(state\.plugins|engagementRanks\(sourcePlugins/);
   assert.match(app, /splitStatsTotal\.textContent = `of \$\{rankedPlugins\(\)\.length\} community plugins`/);
-  assert.match(styles, /\.split-grid::after \{[\s\S]*mask: url\("\.\.\/img\/omarchy-wordmark\.svg"\) center \/ 80% auto no-repeat/);
+  assert.match(styles, /\.split-grid::after \{[\s\S]*mask: url\("\.\.\/img\/sigmaos-wordmark\.svg"\) center \/ 80% auto no-repeat/);
   assert.match(styles, /\.split-grid \{[\s\S]*gap: 1px;[\s\S]*overflow: hidden; background: var\(--panel\);/);
   assert.doesNotMatch(styles, /\.split-grid \{[^}]*margin-right: -1px/);
   assert.match(styles, /\.split-tile \{[^}]*box-shadow: 1px 1px 0 0 var\(--line\);/);
-  await readFile(new URL("site/assets/img/omarchy-wordmark.svg", root));
+  await readFile(new URL("site/assets/img/sigmaos-wordmark.svg", root));
   assert.match(styles, /\.split-tile \{\s*position: relative; z-index: 1;/);
   assert.match(app, /Built-in plugins are not ranked\./);
   assert.match(app, /const ranks = catalogRanks\(\);/);
@@ -2362,11 +2362,11 @@ test("theme text and accent surfaces meet WCAG AA contrast", async () => {
   const darkBlock = styles.match(/^:root \{([\s\S]*?)\n\}/)?.[1] || "";
   const lightBlock = styles.match(/:root\[data-theme="light"\] \{([\s\S]*?)\n\}/)?.[1] || "";
   const value = (block, name) => block.match(new RegExp(`--${name}:\\s*(#[a-f0-9]+);`, "i"))?.[1];
-  const omarchyBlocks = [...styles.matchAll(/:root\[data-theme="([a-z0-9-]+)"\] \{([\s\S]*?)\n\}/g)]
+  const sigmaosBlocks = [...styles.matchAll(/:root\[data-theme="([a-z0-9-]+)"\] \{([\s\S]*?)\n\}/g)]
     .filter(([, id]) => id !== "light")
     .map(([, id, block]) => [id, block]);
-  assert.equal(omarchyBlocks.length, siteThemes.length - 2);
-  for (const [theme, block] of [["dark", darkBlock], ["light", lightBlock], ...omarchyBlocks]) {
+  assert.equal(sigmaosBlocks.length, siteThemes.length - 2);
+  for (const [theme, block] of [["dark", darkBlock], ["light", lightBlock], ...sigmaosBlocks]) {
     const themeValue = (name) => value(block, name);
     const background = themeValue("bg");
     const panel = themeValue("panel");
@@ -2760,7 +2760,7 @@ test("automation deploys refreshed catalogs and uses listing-specific approval",
 
 test("submission issue bodies yield a normalized repository URL", () => {
   const body = submissionBody();
-  assert.equal(extractRepositoryUrl(body), "https://github.com/example/omarchy-plugin");
+  assert.equal(extractRepositoryUrl(body), "https://github.com/example/sigmaos-plugin");
   assert.throws(
     () => extractRepositoryUrl("No repository supplied"),
     /missing the "Repository URL" field/,
@@ -2771,7 +2771,7 @@ test("approval fields are parsed from the submission issue", () => {
   const body = submissionBody();
 
   assert.deepEqual(parseSubmissionBody(body), {
-    repo: "https://github.com/example/omarchy-plugin",
+    repo: "https://github.com/example/sigmaos-plugin",
     category: "Developer Tools",
     tags: ["launcher", "quickshell"],
   });
@@ -2816,7 +2816,7 @@ test("submission tags use the curated vocabulary across web and CLI formats", ()
       tags: "Education, Games, Kids",
     })),
     {
-      repo: "https://github.com/example/omarchy-plugin",
+      repo: "https://github.com/example/sigmaos-plugin",
       category: "Kids",
       tags: ["education", "games", "kids"],
     },
@@ -2988,8 +2988,8 @@ test("submission failures provide concise safe and actionable public feedback", 
 test("validation rejects repositories and plugin IDs that are already listed", () => {
   const catalog = {
     plugins: [{
-      id: "omarchy-overview",
-      repo: "https://github.com/AyushKr2003/omarchy-overview",
+      id: "sigmaos-overview",
+      repo: "https://github.com/AyushKr2003/sigmaos-overview",
     }],
   };
   assert.doesNotThrow(() => assertSubmissionIsUnlisted({
@@ -3000,20 +3000,20 @@ test("validation rejects repositories and plugin IDs that are already listed", (
   let duplicateId;
   try {
     assertSubmissionIsUnlisted({
-      repository: "sanjyay/omarchy-overview",
-      manifests: [{ id: "omarchy-overview" }],
+      repository: "sanjyay/sigmaos-overview",
+      manifests: [{ id: "sigmaos-overview" }],
     }, catalog);
   } catch (error) {
     duplicateId = error;
   }
   assert.deepEqual(publicSubmissionFailure(duplicateId), {
     code: "plugin-id-listed",
-    reason: "Plugin ID `omarchy-overview` is already listed.",
+    reason: "Plugin ID `sigmaos-overview` is already listed.",
     action: "Choose a globally unique plugin ID and edit the issue to run validation again.",
   });
   assert.throws(
     () => assertSubmissionIsUnlisted({
-      repository: "ayushkr2003/omarchy-overview",
+      repository: "ayushkr2003/sigmaos-overview",
       manifests: [{ id: "another-id" }],
     }, catalog),
     /already listed/,
@@ -3038,29 +3038,29 @@ test("validation rejects repositories and plugin IDs that are already listed", (
 test("approval failures retain safe reasons and approval-specific recovery", () => {
   const source = {
     repo: "https://github.com/example/plugin",
-    plugins: { "omarchy-overview": { category: "Desktop", tags: ["workspaces"] } },
+    plugins: { "sigmaos-overview": { category: "Desktop", tags: ["workspaces"] } },
   };
   let duplicateError;
   try {
-    addRegistrySource({ sources: [] }, source, ["omarchy-overview"]);
+    addRegistrySource({ sources: [] }, source, ["sigmaos-overview"]);
   } catch (error) {
     duplicateError = error;
   }
   assert.deepEqual(publicSubmissionFailure(duplicateError, { phase: "approval" }), {
     code: "plugin-id-listed",
-    reason: "Plugin ID `omarchy-overview` is already listed.",
+    reason: "Plugin ID `sigmaos-overview` is already listed.",
     action: "Choose a globally unique plugin ID. Then reapply `approved-and-verified` after validation passes.",
   });
 
   let retiredError;
   try {
-    addRegistrySource({ sources: [] }, source, [], ["omarchy-overview"]);
+    addRegistrySource({ sources: [] }, source, [], ["sigmaos-overview"]);
   } catch (error) {
     retiredError = error;
   }
   assert.deepEqual(publicSubmissionFailure(retiredError, { phase: "approval" }), {
     code: "plugin-id-retired",
-    reason: "Plugin ID `omarchy-overview` was used by a previous marketplace listing and cannot be reused.",
+    reason: "Plugin ID `sigmaos-overview` was used by a previous marketplace listing and cannot be reused.",
     action: "Choose a new globally unique plugin ID. Then reapply `approved-and-verified` after validation passes.",
   });
   assert.deepEqual(publicSubmissionFailure({ code: "approval-security-needs-fixes" }, { phase: "approval" }), {
@@ -3092,7 +3092,7 @@ test("maintainer notes may contain their own Markdown headings", () => {
     { shouldValidate: true, shouldLabel: true },
   );
   assert.deepEqual(parseSubmissionBody(body), {
-    repo: "https://github.com/example/omarchy-plugin",
+    repo: "https://github.com/example/sigmaos-plugin",
     category: "Developer Tools",
     tags: ["launcher", "quickshell"],
   });
@@ -3160,20 +3160,20 @@ test("shared submission rules stay aligned with the public issue form", async ()
     .map((match) => match[1]);
   assert.deepEqual(guideTags, allowedTags);
   const template = guide.match(
-    /cat > \/tmp\/omarchy-plugin-submission\.md <<'EOF'\n([\s\S]*?)\nEOF/,
+    /cat > \/tmp\/sigmaos-plugin-submission\.md <<'EOF'\n([\s\S]*?)\nEOF/,
   )?.[1];
   assert.ok(template);
   const body = template
     .replace(
       "https://github.com/your_github_name/your_plugin_repository",
-      "https://github.com/example/omarchy-plugin",
+      "https://github.com/example/sigmaos-plugin",
     )
     .replace("selected_category", "Widgets")
     .replace("selected_tag, another_selected_tag", "quickshell, bar");
   assert.deepEqual(
     parseCurrentSubmission({ title: "[Plugin]: Example", body }),
     {
-      repo: "https://github.com/example/omarchy-plugin",
+      repo: "https://github.com/example/sigmaos-plugin",
       category: "Widgets",
       tags: ["quickshell", "bar"],
     },
@@ -3341,7 +3341,7 @@ test("approval revalidates the complete current submission", () => {
   assert.deepEqual(
     parseApprovableSubmission({ ...currentIssue, body: submissionBody() }),
     {
-      repo: "https://github.com/example/omarchy-plugin",
+      repo: "https://github.com/example/sigmaos-plugin",
       category: "Developer Tools",
       tags: ["launcher", "quickshell"],
     },
@@ -3351,11 +3351,11 @@ test("approval revalidates the complete current submission", () => {
 test("only submissions predating the current form receive legacy handling", () => {
   const legacyIssue = {
     created_at: "2026-07-28T10:48:58Z",
-    title: "[Plugin]: Omarchy Overview",
+    title: "[Plugin]: SigmaOS Overview",
     body: [
       "### Repository URL",
       "",
-      "https://github.com/AyushKr2003/omarchy-overview",
+      "https://github.com/AyushKr2003/sigmaos-overview",
       "",
       "### Category",
       "",
@@ -3381,7 +3381,7 @@ test("only submissions predating the current form receive legacy handling", () =
   assert.equal(predatesRightsConfirmation(legacyIssue), true);
   assert.doesNotThrow(() => assertRightsConfirmation(legacyIssue));
   const expected = {
-    repo: "https://github.com/AyushKr2003/omarchy-overview",
+    repo: "https://github.com/AyushKr2003/sigmaos-overview",
     category: "Appearance",
     tags: ["workspaces"],
   };
@@ -3446,7 +3446,7 @@ test("only submissions predating the current form receive legacy handling", () =
 test("approved submissions become registry sources without duplicates", () => {
   const source = createRegistrySource({
     submission: {
-      repo: "https://github.com/Example/omarchy-plugin",
+      repo: "https://github.com/Example/sigmaos-plugin",
       category: "Desktop",
       tags: ["hyprland", "workspaces"],
     },
@@ -3462,7 +3462,7 @@ test("approved submissions become registry sources without duplicates", () => {
   });
 
   assert.deepEqual(source, {
-    repo: "https://github.com/Example/omarchy-plugin",
+    repo: "https://github.com/Example/sigmaos-plugin",
     type: "plugin-source",
     addedAt: "2026-07-28",
     listedAt: "2026-07-28T11:17:52.000Z",
@@ -3895,7 +3895,7 @@ test("registry plugin IDs are an explicit publication allowlist", async () => {
     false,
   );
   assert.equal(
-    registry.sources.some((entry) => entry.repo.toLowerCase() === "https://github.com/setiapam/omarchy-openfortivpn".toLowerCase()),
+    registry.sources.some((entry) => entry.repo.toLowerCase() === "https://github.com/setiapam/sigmaos-openfortivpn".toLowerCase()),
     false,
   );
   assert.equal(
@@ -3903,12 +3903,12 @@ test("registry plugin IDs are an explicit publication allowlist", async () => {
     false,
   );
   const bjarneoSource = registry.sources.find(
-    (entry) => entry.repo === "https://github.com/bjarneo/omarchy-shell-plugins",
+    (entry) => entry.repo === "https://github.com/bjarneo/sigmaos-shell-plugins",
   );
   assert.deepEqual(Object.keys(bjarneoSource.plugins).sort(), ["cliamp", "omni", "quickapps-hud"]);
 
   const omabreathe = registry.sources.find(
-    (entry) => entry.repo === "https://github.com/matiacone/omarchy-breathe",
+    (entry) => entry.repo === "https://github.com/matiacone/sigmaos-breathe",
   );
   assert.deepEqual(Object.keys(omabreathe.plugins), ["omabreathe"]);
   const listedCommit = omabreathe.listingValidatedCommit;
@@ -3922,7 +3922,7 @@ test("registry plugin IDs are an explicit publication allowlist", async () => {
   assert.equal(catalog.plugins.some((plugin) => plugin.id === "murphi.openfortivpn"), false);
   assert.equal(catalog.plugins.some((plugin) => plugin.id === "ucmz851.omatorrent"), false);
   assert.equal(catalog.warnings.some((warning) => /percius04\/omafiles/i.test(warning)), false);
-  assert.equal(catalog.warnings.some((warning) => /setiapam\/omarchy-openfortivpn/i.test(warning)), false);
+  assert.equal(catalog.warnings.some((warning) => /setiapam\/sigmaos-openfortivpn/i.test(warning)), false);
   assert.equal(catalog.warnings.some((warning) => /ucmz851\/omatorrent/i.test(warning)), false);
   const catalogEntries = catalog.plugins.filter((plugin) => plugin.id === "omabreathe");
   assert.equal(catalogEntries.length, 1);
@@ -4132,7 +4132,7 @@ test("plugin manifests require stable marketplace identity fields", () => {
     name: "Weather",
     version: "1.0.0",
     author: "Example",
-    description: "Weather in the Omarchy bar.",
+    description: "Weather in the SigmaOS bar.",
     kinds: ["bar-widget"],
     entryPoints: { barWidget: "Widget.qml" }
   };
@@ -4202,7 +4202,7 @@ test("plugin manifests require stable marketplace identity fields", () => {
     /safe relative paths/
   );
   assert.throws(
-    () => validateManifest({ ...manifest, id: "omarchy.fake" }, "manifest.json", { community: true }),
+    () => validateManifest({ ...manifest, id: "sigmaos.fake" }, "manifest.json", { community: true }),
     /reserved/
   );
   assert.throws(
@@ -4218,7 +4218,7 @@ test("community manifest text is normalized and bounded", () => {
     name: "  Weather  ",
     version: "  1.0.0  ",
     author: "  Example  ",
-    description: "  Weather in the Omarchy bar.  ",
+    description: "  Weather in the SigmaOS bar.  ",
     license: "  MIT  ",
     kinds: ["bar-widget"],
     entryPoints: { barWidget: "Widget.qml" },
@@ -4227,14 +4227,14 @@ test("community manifest text is normalized and bounded", () => {
   assert.equal(normalized.name, "Weather");
   assert.equal(normalized.version, "1.0.0");
   assert.equal(normalized.author, "Example");
-  assert.equal(normalized.description, "Weather in the Omarchy bar.");
+  assert.equal(normalized.description, "Weather in the SigmaOS bar.");
   assert.equal(normalized.license, "MIT");
   assert.throws(
     () => validateManifest({ ...manifest, id: " example.weather " }, "manifest.json", { community: true }),
     /id.*leading or trailing whitespace/,
   );
   assert.throws(
-    () => validateManifest({ ...manifest, id: "Omarchy.fake" }, "manifest.json", { community: true }),
+    () => validateManifest({ ...manifest, id: "SigmaOS.fake" }, "manifest.json", { community: true }),
     /lowercase/,
   );
   assert.throws(

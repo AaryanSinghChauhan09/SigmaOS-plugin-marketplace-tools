@@ -23,7 +23,7 @@ const removed = transition(101, "2026-09-04T21:49:30Z", "unlabeled");
 const second = transition(102, secondTime);
 const initial = { approver: actor, expectedRequestedAt: firstTime };
 const productionIssue = Object.freeze({
-  repository: "omacom/omarchy-plugin-marketplace",
+  repository: "AaryanSinghChauhan09/sigmaos-plugin-marketplace",
   number: "3322",
   title: "[Plugin]: Steelseries mouse controllers",
   submissionRepository: "Djjamonconqueso/steelseries.mouse-controller",
@@ -43,10 +43,10 @@ const productionApprovalHistory = Object.freeze([
   transition(productionIssue.eventId, productionIssue.requestedAt, "labeled", productionIssue.approver),
 ]);
 const productionIssue4116 = Object.freeze({
-  repository: "omacom/omarchy-plugin-marketplace",
+  repository: "AaryanSinghChauhan09/sigmaos-plugin-marketplace",
   number: "4116",
   title: "[Plugin]: Plugin Switcher",
-  submissionRepository: "houz42/omarchy-plugin-switcher",
+  submissionRepository: "houz42/sigmaos-plugin-switcher",
   approver: "HANCORE-linux",
   manualSetup: false,
   triggeredAt: "2026-09-05T18:43:59Z",

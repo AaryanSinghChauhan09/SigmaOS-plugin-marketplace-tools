@@ -1,5 +1,5 @@
 name: Submit a plugin
-description: Propose a public Omarchy plugin repository for the marketplace.
+description: Propose a public SigmaOS plugin repository for the marketplace.
 title: "[Plugin]: "
 labels:
   - submission
@@ -14,7 +14,7 @@ body:
     attributes:
       label: Repository URL
       description: Public GitHub repository containing the plugin manifest.
-      placeholder: https://github.com/username/omarchy-plugin
+      placeholder: https://github.com/username/sigmaos-plugin
     validations:
       required: true
 

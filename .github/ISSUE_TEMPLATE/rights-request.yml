@@ -11,7 +11,7 @@ body:
     attributes:
       label: Material URL
       description: Link directly to the listing, preview, repository reference, or other material at issue.
-      placeholder: https://omarchyplugins.com/plugin.html?id=example
+      placeholder: https://sigmaosplugins.com/plugin.html?id=example
     validations:
       required: true
   - type: textarea

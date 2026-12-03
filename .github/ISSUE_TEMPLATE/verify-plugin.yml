@@ -60,5 +60,5 @@ body:
       label: Standard installation acknowledgment
       description: Required only when requesting removal of a manual installation override.
       options:
-        - label: I confirm that this listed root plugin supports the standard Omarchy installation path and does not require manual setup.
+        - label: I confirm that this listed root plugin supports the standard SigmaOS installation path and does not require manual setup.
           required: false

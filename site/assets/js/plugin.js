@@ -158,8 +158,8 @@ export function detailTemplate(plugin, engagement, {
   hearted = false,
   pendingEngagement = false,
 } = {}) {
-  const securityReportUrl = "https://github.com/omacom/omarchy-plugin-marketplace/security/advisories/new";
-  const verificationRequestUrl = "https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml";
+  const securityReportUrl = "https://github.com/AaryanSinghChauhan09/sigmaos-plugin-marketplace/security/advisories/new";
+  const verificationRequestUrl = "https://github.com/AaryanSinghChauhan09/sigmaos-plugin-marketplace/issues/new?template=verify-plugin.yml";
   const tags = (plugin.tags || []).map((tag) => `<span class="tag">${escapeHtml(displayTaxonomyTag(tag))}</span>`).join("");
   const preview = plugin.previewImage
     ? `<button class="detail-preview" type="button" data-preview-open data-full-src="${escapeHtml(plugin.previewImage)}" aria-label="${escapeHtml(`Open ${plugin.name} preview`)}"><img src="${escapeHtml(plugin.previewImage)}" alt="${escapeHtml(plugin.name)} desktop preview" width="${Number(plugin.previewWidth) || 1600}" height="${Number(plugin.previewHeight) || 900}"></button>`
@@ -210,7 +210,7 @@ export function detailTemplate(plugin, engagement, {
   const securityContext = plugin.upstreamCheckStatus === "failed"
     ? "Marketplace installation is unavailable because compatibility has not been confirmed. Installation through another method is not bound to the marketplace’s listed or verified snapshot and may install or execute different code."
     : command
-      ? "This Omarchy command clones the repository’s current HEAD. It is not bound to the marketplace’s verified snapshot and may install a different commit. Check the installed commit before enabling it."
+      ? "This SigmaOS command clones the repository’s current HEAD. It is not bound to the marketplace’s verified snapshot and may install a different commit. Check the installed commit before enabling it."
       : pluginStatus === "Manual setup"
         ? "Manual installation follows the upstream project’s instructions. It is not bound to the marketplace’s listed or verified snapshot and may install or execute different code. Check the installed commit before enabling it."
         : "Marketplace installation is unavailable because compatibility has not been confirmed. Installation through another method is not bound to the marketplace’s listed or verified snapshot and may install or execute different code.";
@@ -227,7 +227,7 @@ export function detailTemplate(plugin, engagement, {
     ? `<p class="install-note">${escapeHtml(displayedInstallNote)}</p>`
     : "";
   const install = plugin.builtIn
-    ? `${commandPanel}<div class="placeholder-install builtin-availability"><strong>Included with Omarchy Quattro</strong><p>This first-party plugin ships with Omarchy. The command configures the included plugin; it does not download marketplace code.</p></div>`
+    ? `${commandPanel}<div class="placeholder-install builtin-availability"><strong>Included with SigmaOS Quattro</strong><p>This first-party plugin ships with SigmaOS. The command configures the included plugin; it does not download marketplace code.</p></div>`
     : plugin.placeholder
       ? `<div class="placeholder-install"><strong>Coming soon</strong><p>${escapeHtml(plugin.installNote)}</p></div>`
       : !installAvailable
@@ -238,7 +238,7 @@ export function detailTemplate(plugin, engagement, {
     ? "Availability"
     : "Install";
   const sourceNote = plugin.builtIn
-    ? `<div class="placeholder-install terms-source-note"><strong>Official Omarchy source</strong><p>This first-party plugin is included with Omarchy Quattro. Review its source in the official Omarchy repository.</p></div>`
+    ? `<div class="placeholder-install terms-source-note"><strong>Official SigmaOS source</strong><p>This first-party plugin is included with SigmaOS Quattro. Review its source in the official SigmaOS repository.</p></div>`
     : "";
   const sourceUrl = plugin.sourceUrl || plugin.repo;
   const shortSha = (value) => /^[a-f0-9]{40}$/i.test(value || "") ? value.slice(0, 7) : "unknown";
@@ -329,7 +329,7 @@ function showDetailError({ title, message, crumb }) {
   error.querySelector("h1").textContent = title;
   error.querySelector("p").textContent = message;
   document.querySelector("#crumb-name").textContent = crumb;
-  document.title = `${title} | Omarchy Plugins`;
+  document.title = `${title} | SigmaOS Plugins`;
 }
 
 async function init() {
@@ -373,7 +373,7 @@ async function init() {
   }
 
   try {
-    document.title = `${plugin.name} | Omarchy Plugins`;
+    document.title = `${plugin.name} | SigmaOS Plugins`;
     document.querySelector("#crumb-name").textContent = plugin.name;
     content.className = "";
     content.innerHTML = detailTemplate(plugin, pluginEngagement, {

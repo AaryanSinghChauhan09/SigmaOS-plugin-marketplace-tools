@@ -113,9 +113,9 @@ jobs:
           live_explorer="$RUNNER_TEMP/live-explorer-data.json"
           live_deployment_id="$RUNNER_TEMP/live-deployment-id.txt"
           for (( attempt = 1; attempt <= 12; attempt++ )); do
-            check_url="https://omarchyplugins.com/catalog.json?deployment-check=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}"
-            explorer_url="https://omarchyplugins.com/explorer-data.json?deployment-check=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}"
-            marker_url="https://omarchyplugins.com/deployment-id.txt?deployment-check=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}"
+            check_url="https://sigmaosplugins.com/catalog.json?deployment-check=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}"
+            explorer_url="https://sigmaosplugins.com/explorer-data.json?deployment-check=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}"
+            marker_url="https://sigmaosplugins.com/deployment-id.txt?deployment-check=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}"
             if curl --fail --silent --show-error --location --max-time 10 \
               --output "$live_deployment_id" "$marker_url" \
               && curl --fail --silent --show-error --location --max-time 10 \

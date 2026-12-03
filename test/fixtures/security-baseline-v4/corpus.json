@@ -11,18 +11,18 @@
       "provenance": {
         "kind": "issue-derived-minimal-reproduction",
         "marketplaceIssue": 146,
-        "repository": "tuthan/omarchy-dropdown-terminal",
+        "repository": "tuthan/sigmaos-dropdown-terminal",
         "commitSha": "49e31c4d2c354838a7144c47349f1eb42344e7dd",
-        "sourcePaths": ["bin/omarchy-dropdown-terminal"]
+        "sourcePaths": ["bin/sigmaos-dropdown-terminal"]
       },
       "snapshot": {
-        "repository": "tuthan/omarchy-dropdown-terminal",
+        "repository": "tuthan/sigmaos-dropdown-terminal",
         "commitSha": "49e31c4d2c354838a7144c47349f1eb42344e7dd",
         "files": [
           {
-            "path": "bin/omarchy-dropdown-terminal",
+            "path": "bin/sigmaos-dropdown-terminal",
             "mode": "100755",
-            "content": "#!/usr/bin/env bash\n\nset -u\n\nstate_file=\"${XDG_RUNTIME_DIR:-/tmp}/omarchy-dropdown-terminal.previous-workspace\"\naddress_file=\"${XDG_RUNTIME_DIR:-/tmp}/omarchy-dropdown-terminal.address\"\nterminal_address=\"$(cat \"$address_file\" 2>/dev/null || true)\"\nprintf '%s\\n' \"$terminal_address\" > \"$address_file\"\nprintf '%s\\n' \"$active_workspace\" > \"$state_file\"\n"
+            "content": "#!/usr/bin/env bash\n\nset -u\n\nstate_file=\"${XDG_RUNTIME_DIR:-/tmp}/sigmaos-dropdown-terminal.previous-workspace\"\naddress_file=\"${XDG_RUNTIME_DIR:-/tmp}/sigmaos-dropdown-terminal.address\"\nterminal_address=\"$(cat \"$address_file\" 2>/dev/null || true)\"\nprintf '%s\\n' \"$terminal_address\" > \"$address_file\"\nprintf '%s\\n' \"$active_workspace\" > \"$state_file\"\n"
           }
         ]
       },
@@ -40,12 +40,12 @@
       "provenance": {
         "kind": "issue-derived-minimal-reproduction",
         "marketplaceIssue": 122,
-        "repository": "calebhat/omarchy-read-aloud",
+        "repository": "calebhat/sigmaos-read-aloud",
         "commitSha": "5926c6db32cb63e6be662e7dc7e1156c54910e3b",
         "sourcePaths": ["share/service.py", "chip/Widget.qml"]
       },
       "snapshot": {
-        "repository": "calebhat/omarchy-read-aloud",
+        "repository": "calebhat/sigmaos-read-aloud",
         "commitSha": "5926c6db32cb63e6be662e7dc7e1156c54910e3b",
         "files": [
           {

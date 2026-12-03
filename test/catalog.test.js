@@ -310,7 +310,7 @@ test("failed and unreachable catalog records satisfy their state invariants", ()
     upstreamCheckStatus: "unreachable",
     upstreamCheckError: "repository-unreachable",
     installAvailable: true,
-    installCommand: "omarchy plugin add https://github.com/example/weather.git --enable",
+    installCommand: "sigmaos plugin add https://github.com/example/weather.git --enable",
     status: "Status unknown",
   });
 });
@@ -351,20 +351,20 @@ test("built-in plugins are separated from installable community plugins", () => 
   for (const plugin of builtIns) {
     assert.equal(plugin.sourceType, "builtin");
     assert.equal(plugin.installCommand, "");
-    assert.match(plugin.officialCommand, /^omarchy (?:bar plugin add|plugin enable) omarchy\./);
+    assert.match(plugin.officialCommand, /^sigmaos (?:bar plugin add|plugin enable) sigmaos\./);
     assert.ok(["Add to bar", "Enable plugin"].includes(plugin.officialCommandLabel));
     assert.equal(plugin.addedAt, undefined);
-    assert.match(plugin.id, /^omarchy\./);
-    assert.equal(plugin.repo, "https://github.com/omacom/omarchy");
-    assert.match(plugin.sourceUrl, /^https:\/\/github\.com\/omacom\/omarchy\/tree\/[a-f0-9]{40}\//);
+    assert.match(plugin.id, /^sigmaos\./);
+    assert.equal(plugin.repo, "https://github.com/AaryanSinghChauhan09/sigmaos");
+    assert.match(plugin.sourceUrl, /^https:\/\/github\.com\/AaryanSinghChauhan09\/sigmaos\/tree\/[a-f0-9]{40}\//);
   }
-  assert.ok(catalog.plugins.find((plugin) => plugin.id === "omarchy.agents")?.tags.includes("ai"));
-  assert.ok(catalog.plugins.find((plugin) => plugin.id === "omarchy.polkit")?.tags.includes("security"));
+  assert.ok(catalog.plugins.find((plugin) => plugin.id === "sigmaos.agents")?.tags.includes("ai"));
+  assert.ok(catalog.plugins.find((plugin) => plugin.id === "sigmaos.polkit")?.tags.includes("security"));
 });
 
 test("Taildrop is replaced by the built-in Tailscale panel", () => {
   assert.equal(catalog.plugins.some((plugin) => plugin.id === "taildrop"), false);
-  const tailscale = catalog.plugins.find((plugin) => plugin.id === "omarchy.tailscale");
+  const tailscale = catalog.plugins.find((plugin) => plugin.id === "sigmaos.tailscale");
   assert.equal(tailscale?.builtIn, true);
   assert.equal(tailscale?.status, "Built in");
 });
@@ -387,14 +387,14 @@ test("root plugins default to Quattro while curated exceptions use manual setup"
   assert.deepEqual(communityInstall(fixture, "manifest.json"), {
     repositoryLayout: "root-plugin",
     installAvailable: true,
-    installCommand: "omarchy plugin add https://github.com/example/widget.git --enable",
-    installNote: "Omarchy clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
+    installCommand: "sigmaos plugin add https://github.com/example/widget.git --enable",
+    installNote: "SigmaOS clones the current upstream repository, validates it locally, and only then installs and enables the plugin.",
   });
   assert.deepEqual(communityInstall(fixture, "widgets/clock/manifest.json"), {
     repositoryLayout: "monorepo",
     installAvailable: false,
     installCommand: "",
-    installNote: "Automatic installation is unavailable because this plugin is stored inside a multi-plugin repository without a transactional Omarchy update path.",
+    installNote: "Automatic installation is unavailable because this plugin is stored inside a multi-plugin repository without a transactional SigmaOS update path.",
   });
 
   const sources = new Map();
@@ -407,7 +407,7 @@ test("root plugins default to Quattro while curated exceptions use manual setup"
   for (const plugin of catalog.plugins.filter((entry) => !entry.builtIn)) {
     const source = sources.get(plugin.id);
     assert.ok(source, `${plugin.id} has a registry source`);
-    const standardCommand = `omarchy plugin add ${source.repo.endsWith(".git") ? source.repo : `${source.repo}.git`} --enable`;
+    const standardCommand = `sigmaos plugin add ${source.repo.endsWith(".git") ? source.repo : `${source.repo}.git`} --enable`;
     assert.ok(["", standardCommand].includes(plugin.installCommand), `${plugin.id} publishes only the standard command`);
     if (source.type === "suite") {
       assert.equal(plugin.repositoryLayout, "suite", plugin.id);
@@ -443,7 +443,7 @@ test("root plugins default to Quattro while curated exceptions use manual setup"
 });
 
 test("install rate ranks by the Wilson lower bound of copies per view", () => {
-  const plugin = (id, extra = {}) => ({ id, name: id, installCommand: `omarchy plugin add ${id}`, ...extra });
+  const plugin = (id, extra = {}) => ({ id, name: id, installCommand: `sigmaos plugin add ${id}`, ...extra });
   const wilson = (copies, views) => {
     const rate = copies / views;
     const z = 1.96;
@@ -468,7 +468,7 @@ test("install rate ranks by the Wilson lower bound of copies per view", () => {
 });
 
 test("hidden gems are verified, less-seen plugins with a screenshot, ordered by install rate", () => {
-  const gem = (id, extra = {}) => ({ id, name: id, installCommand: `omarchy plugin add ${id}`, verificationStatus: "verified", previewThumbnail: `assets/img/plugins/${id}-card.webp`, ...extra });
+  const gem = (id, extra = {}) => ({ id, name: id, installCommand: `sigmaos plugin add ${id}`, verificationStatus: "verified", previewThumbnail: `assets/img/plugins/${id}-card.webp`, ...extra });
   const plugins = [gem("popular"), gem("strong"), gem("good"), gem("unverified", { verificationStatus: "unverified" }), gem("no-shot", { previewThumbnail: "" }), gem("quiet"), gem("built-in", { builtIn: true })];
   const stats = {
     popular: { views: 9000, copies: 5000 },
@@ -699,11 +699,11 @@ test("catalog refresh failures identify the safe repository slug and error code"
   );
   assert.equal(
     catalogRefreshFailureMessage(
-      "https://github.com/omacom-io/omarchy",
+      "https://github.com/AaryanSinghChauhan09-io/sigmaos",
       new CatalogCheckError("manifest-invalid", "private detail"),
       { builtIn: true },
     ),
-    "Built-in catalog refresh failed for omacom-io/omarchy [manifest-invalid].",
+    "Built-in catalog refresh failed for AaryanSinghChauhan09-io/sigmaos [manifest-invalid].",
   );
   assert.equal(
     catalogRefreshFailureMessage(
@@ -725,11 +725,11 @@ test("catalog refresh failures identify the safe repository slug and error code"
   disguised.name = "Type\n::warning::Error";
   assert.equal(
     catalogRefreshFailureMessage(
-      "https://github.com/omacom-io/omarchy",
+      "https://github.com/AaryanSinghChauhan09-io/sigmaos",
       disguised,
       { builtIn: true, fatal: true },
     ),
-    "Built-in catalog refresh aborted for omacom-io/omarchy [internal-error: Type---warning--Error].",
+    "Built-in catalog refresh aborted for AaryanSinghChauhan09-io/sigmaos [internal-error: Type---warning--Error].",
   );
 });
 
@@ -1300,7 +1300,7 @@ test("upstream checks preserve last-known-good state across failures", () => {
     version: "1.0.0",
     repositoryLayout: "root-plugin",
     installAvailable: true,
-    installCommand: "omarchy plugin add https://github.com/example/weather.git --enable",
+    installCommand: "sigmaos plugin add https://github.com/example/weather.git --enable",
     upstreamObservedCommit: "b".repeat(40),
     upstreamObservedBranch: "main",
     upstreamValidatedCommit: "b".repeat(40),
@@ -1347,7 +1347,7 @@ test("upstream checks preserve last-known-good state across failures", () => {
   assert.equal(unreachable.verificationCommit, undefined);
   assert.equal(
     unreachable.installCommand,
-    "omarchy plugin add https://github.com/example/weather.git --enable",
+    "sigmaos plugin add https://github.com/example/weather.git --enable",
   );
 
   const manualNote = "This plugin requires a matching native helper.";

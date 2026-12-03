@@ -624,7 +624,7 @@ export function splitViewPageSize(gridWidth, { tileWidth = 140, rows = 3, fallba
 
 export function readCatalogView(storage = globalThis.localStorage) {
   try {
-    return storage?.getItem("omarchy-catalog-view") === "split" ? "split" : "cards";
+    return storage?.getItem("sigmaos-catalog-view") === "split" ? "split" : "cards";
   } catch {
     return "cards";
   }
@@ -632,7 +632,7 @@ export function readCatalogView(storage = globalThis.localStorage) {
 
 export function storeCatalogView(view, storage = globalThis.localStorage) {
   try {
-    storage?.setItem("omarchy-catalog-view", view === "split" ? "split" : "cards");
+    storage?.setItem("sigmaos-catalog-view", view === "split" ? "split" : "cards");
   } catch {
     /* storage unavailable */
   }
@@ -809,7 +809,7 @@ export function setupThemeToggle() {
   const picker = document.createElement("div");
   picker.className = "theme-picker";
   picker.hidden = true;
-  picker.setAttribute("aria-label", "Choose an Omarchy theme");
+  picker.setAttribute("aria-label", "Choose an SigmaOS theme");
   picker.innerHTML = `
     <div class="theme-picker-strip">${siteThemes.map((theme) => `
       <button class="theme-picker-item" type="button" tabindex="-1" aria-pressed="false" data-theme-value="${escapeHtml(theme.id)}" aria-label="${escapeHtml(theme.name)}">

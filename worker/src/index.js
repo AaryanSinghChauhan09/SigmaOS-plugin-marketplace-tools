@@ -1,14 +1,14 @@
 const allowedOrigins = new Set([
-  "https://plugins.omarchy.org",
-  "https://omarchyplugins.com",
-  "https://www.omarchyplugins.com",
+  "https://plugins.sigmaos.org",
+  "https://sigmaosplugins.com",
+  "https://www.sigmaosplugins.com",
   "http://127.0.0.1:4173",
   "http://localhost:4173",
 ]);
 const pluginIdPattern = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 const unsafeObjectKeys = new Set(["__proto__", "constructor", "prototype"]);
 const eventTypes = new Set(["view", "copy", "heart"]);
-const defaultCatalogUrl = "https://omarchyplugins.com/catalog.json";
+const defaultCatalogUrl = "https://sigmaosplugins.com/catalog.json";
 const defaultDailyEventLimit = 10_000;
 const catalogCacheLifetime = 5 * 60 * 1000;
 const hourWindowSeconds = 60 * 60;

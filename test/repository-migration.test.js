@@ -208,15 +208,15 @@ test("current registry and catalog contain complete active or retired repository
   }
   assert.deepEqual(
     identifiedSources.find((source) => (
-      source.repo === "https://github.com/omarchy-QOL/omarchy-btop-activity"
+      source.repo === "https://github.com/sigmaos-QOL/sigmaos-btop-activity"
     )).repositoryIdentity.previousRepositories,
-    ["ilyaZar/btop-quattro-plugin", "ilyaZar/omarchy-btop-activity"],
+    ["ilyaZar/btop-quattro-plugin", "ilyaZar/sigmaos-btop-activity"],
   );
   assert.deepEqual(
     identifiedSources.find((source) => (
-      source.repo === "https://github.com/omarchy-QOL/syncshell"
+      source.repo === "https://github.com/sigmaos-QOL/syncshell"
     )).repositoryIdentity.previousRepositories,
-    ["ilyaZar/omarchy-syncthing", "ilyaZar/syncshell"],
+    ["ilyaZar/sigmaos-syncthing", "ilyaZar/syncshell"],
   );
 });
 
