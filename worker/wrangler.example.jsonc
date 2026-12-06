@@ -1,11 +1,11 @@
 {
   "$schema": "https://unpkg.com/wrangler@4.123.0/config-schema.json",
-  "name": "omarchy-plugin-engagement",
+  "name": "sigmaos-plugin-engagement",
   "main": "src/index.js",
   "compatibility_date": "2026-08-15",
   "workers_dev": true,
   "vars": {
-    "CATALOG_URL": "https://omarchyplugins.com/catalog.json",
+    "CATALOG_URL": "https://sigmaosplugins.com/catalog.json",
     "DAILY_EVENT_LIMIT": "10000",
     "VIEW_MINUTE_EVENT_LIMIT": "REPLACE_WITH_VIEW_MINUTE_LIMIT",
     "COPY_MINUTE_EVENT_LIMIT": "REPLACE_WITH_COPY_MINUTE_LIMIT",
@@ -14,7 +14,7 @@
   "d1_databases": [
     {
       "binding": "ENGAGEMENT_DB",
-      "database_name": "omarchy-plugin-engagement",
+      "database_name": "sigmaos-plugin-engagement",
       "database_id": "REPLACE_WITH_D1_DATABASE_ID",
       "migrations_dir": "migrations"
     }
@@ -35,6 +35,6 @@
 
   // Add this only after the workers.dev deployment has been verified:
   // "routes": [
-  //   { "pattern": "api.omarchyplugins.com", "custom_domain": true }
+  //   { "pattern": "api.sigmaosplugins.com", "custom_domain": true }
   // ]
 }

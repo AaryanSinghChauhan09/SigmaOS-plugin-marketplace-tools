@@ -34,7 +34,7 @@ positive JSON integer. Apply all migrations before starting the Worker on
 
 The production custom-domain route is intentionally commented out in the template.
 Verify the stats endpoint of a workers.dev deployment before adding
-`api.omarchyplugins.com` to the local configuration. The Cache API has no effect on
+`api.sigmaosplugins.com` to the local configuration. The Cache API has no effect on
 `*.workers.dev`, so the Worker accepts events only on its custom domain and returns 404
 for `/v1/events` on workers.dev.
 
