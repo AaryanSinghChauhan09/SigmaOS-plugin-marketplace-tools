@@ -387,8 +387,13 @@ function historicalCatalogGrowth() {
 }
 
 const growthResult = historicalCatalogGrowth();
-const committedExplorer = readCommittedExplorerData(projectRoot);
-assertGrowthContinuity(committedExplorer, growthResult.growth, catalog.generatedAt);
+// MARKETPLACE_EXPLORER_GROWTH_RESET=1 permits a one-time baseline reset when
+// the committed series can no longer be extended (e.g. the catalog history
+// the series was built from is gone). Scheduled refreshes must not set it.
+if (process.env.MARKETPLACE_EXPLORER_GROWTH_RESET !== "1") {
+  const committedExplorer = readCommittedExplorerData(projectRoot);
+  assertGrowthContinuity(committedExplorer, growthResult.growth, catalog.generatedAt);
+}
 
 const output = {
   generatedAt: catalog.generatedAt,
