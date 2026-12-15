@@ -662,7 +662,9 @@ test("growth projection extends the chart to year end at the Quattro pace", () =
   const series = explorer.growth;
   const completedIndex = series.length - 2;
   const completed = series[completedIndex];
-  const releaseIndex = series.findIndex((point) => point.date === explorer.release.date);
+  // Mirror the app's clamp: after a growth baseline reset the release date
+  // can predate the available series, so the pace anchors on the first point.
+  const releaseIndex = Math.max(0, series.findIndex((point) => point.date === explorer.release.date));
   const days = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000);
   const perDay = (completed.total - series[releaseIndex].total) / days(series[releaseIndex].date, completed.date);
   const weekly = [];
