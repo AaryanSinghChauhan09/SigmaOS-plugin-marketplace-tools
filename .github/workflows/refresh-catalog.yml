@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: "17 4 * * *"
   workflow_dispatch:
+    inputs:
+      reset_growth:
+        description: >-
+          One-time Explorer growth baseline reset. Only for dispatches after
+          the catalog Git history the committed series was built from is
+          gone; scheduled runs must leave this unset.
+        type: boolean
+        default: false
 
 concurrency:
   group: plugin-catalog-writes
@@ -50,6 +58,7 @@ jobs:
         run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MARKETPLACE_EXPLORER_GROWTH_RESET: ${{ inputs.reset_growth && '1' || '' }}
 
       - name: Report newly failing catalog sources
         continue-on-error: true
