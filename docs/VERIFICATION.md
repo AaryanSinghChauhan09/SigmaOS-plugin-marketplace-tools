@@ -37,7 +37,7 @@ Listing, canonical verification evidence, catalog projection, testing, publicati
 
 ## Promoting a plugin update
 
-Use the [**Plugin verification** issue form](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml), select **Verify and publish a newer upstream commit**, and provide the existing plugin ID, repository root URL, and full 40-character SHA of the current repository HEAD. Multi-plugin repositories are updated source-wide and must retain the exact configured plugin ID set. Shell-suite listings are not supported by this workflow.
+Use the [**Plugin verification** issue form](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/issues/new?template=verify-plugin.yml), select **Verify and publish a newer upstream commit**, and provide the existing plugin ID, repository root URL, and full 40-character SHA of the current repository HEAD. Multi-plugin repositories are updated source-wide and must retain the exact configured plugin ID set. Shell-suite listings are not supported by this workflow.
 
 Opening or editing the issue runs compatibility validation and the Automated Security Baseline against that exact update commit without executing community code. The existing marketplace snapshot remains unchanged while the update is pending or blocked.
 
@@ -51,7 +51,7 @@ An eligible update atomically replaces `listingValidatedCommit`, its canonical b
 
 ## Requesting verification of the recorded snapshot
 
-Use the [**Plugin verification** issue form](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml), select **Verify the currently listed snapshot**, and provide:
+Use the [**Plugin verification** issue form](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/issues/new?template=verify-plugin.yml), select **Verify the currently listed snapshot**, and provide:
 
 - the exact existing plugin ID,
 - the existing repository root URL, and
@@ -81,11 +81,11 @@ Verification and update workflows preserve the marketplace's single-build and im
 
 ## Installation boundary
 
-Marketplace verification and Omarchy installation are separate trust boundaries. The current Omarchy command clones the repository's mutable current HEAD and does not accept an exact marketplace commit. Therefore the marketplace labels the action as a current-upstream command and explicitly states that it is not verification-bound. It may install a commit different from the verified snapshot, even when the last catalog check observed both at the same commit.
+Marketplace verification and SigmaOS installation are separate trust boundaries. The current SigmaOS command clones the repository's mutable current HEAD and does not accept an exact marketplace commit. Therefore the marketplace labels the action as a current-upstream command and explicitly states that it is not verification-bound. It may install a commit different from the verified snapshot, even when the last catalog check observed both at the same commit.
 
-The marketplace can verify and promote exact update commits without Omarchy changes, but it cannot guarantee that `omarchy plugin add` or `omarchy plugin update` installs that commit. Users must inspect the installed commit before enabling it. Commit-bound installation remains unavailable until Omarchy provides an exact-SHA installation and update interface.
+The marketplace can verify and promote exact update commits without SigmaOS changes, but it cannot guarantee that `sigmaos plugin add` or `sigmaos plugin update` installs that commit. Users must inspect the installed commit before enabling it. Commit-bound installation remains unavailable until SigmaOS provides an exact-SHA installation and update interface.
 
-The verification form also provides a guarded standard-installation action for one listed root plugin that currently has an explicit manual-installation override. It requires an exact listed commit, the standard-installation acknowledgment, a passing automated baseline or an existing valid installer-only maintainer review with matching fresh scan evidence, and an authenticated `standard-installation-approved` label event applied by a maintainer with write permission. The existing review must predate the installation approval and bind the same repository, plugin set, commit, current policy, and evidence. Reviews from either `maintainer-verified` or `approved-and-verified` qualify; revoked reviews, findings, additional capabilities, mismatches, and scan failures do not. The original attestation and baseline remain intact after the matching rescan. Publication removes only that plugin's manual override and atomically projects the normal mutable `omarchy plugin add ... --enable` command into the catalog. This changes installation presentation and availability, not the verification boundary or the mutable upstream behavior.
+The verification form also provides a guarded standard-installation action for one listed root plugin that currently has an explicit manual-installation override. It requires an exact listed commit, the standard-installation acknowledgment, a passing automated baseline or an existing valid installer-only maintainer review with matching fresh scan evidence, and an authenticated `standard-installation-approved` label event applied by a maintainer with write permission. The existing review must predate the installation approval and bind the same repository, plugin set, commit, current policy, and evidence. Reviews from either `maintainer-verified` or `approved-and-verified` qualify; revoked reviews, findings, additional capabilities, mismatches, and scan failures do not. The original attestation and baseline remain intact after the matching rescan. Publication removes only that plugin's manual override and atomically projects the normal mutable `sigmaos plugin add ... --enable` command into the catalog. This changes installation presentation and availability, not the verification boundary or the mutable upstream behavior.
 
 ## Display text
 

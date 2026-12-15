@@ -2,13 +2,13 @@
 
 ## Report a Security Concern
 
-Report suspected malicious, compromised, or otherwise unsafe marketplace plugins through [GitHub's private vulnerability reporting form](https://github.com/omacom/omarchy-plugin-marketplace/security/advisories/new).
+Report suspected malicious, compromised, or otherwise unsafe marketplace plugins through [GitHub's private vulnerability reporting form](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/security/advisories/new).
 
 Do not disclose credentials, exploit details, personal information, or other sensitive material in a public issue. Include the marketplace listing, plugin repository, relevant commit, observed behavior, and any safe reproduction details in the private report.
 
 If the concern originates in an upstream plugin, also notify that plugin's maintainer privately when a suitable channel is available. The Marketplace may suspend or remove a listing while concerns are investigated.
 
-For marketplace content that may affect copyright, trademark, privacy, or other rights rather than security, use the [rights or asset removal request](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=rights-request.yml).
+For marketplace content that may affect copyright, trademark, privacy, or other rights rather than security, use the [rights or asset removal request](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/issues/new?template=rights-request.yml).
 
 ## Scope
 
@@ -107,7 +107,7 @@ A community snapshot has eligible verification when its exact `listingValidatedC
 
 The unified verification form routes a recorded-snapshot request only to the repository and exact commit already recorded by the listing. A different current HEAD commit must use the newer-upstream action in that form and the separate guarded update approval process. Automated verification never executes community code and does not turn a baseline result into a security audit, certification, warranty, endorsement, or guarantee.
 
-The current Omarchy install and update commands obtain mutable upstream HEAD and do not accept an exact marketplace SHA. Plugin detail pages therefore label those commands as current-upstream and not verification-bound. If installation obtains another commit, that installed code is not covered by snapshot verification. Commit-bound installation cannot be guaranteed by the marketplace without exact-SHA support in Omarchy.
+The current SigmaOS install and update commands obtain mutable upstream HEAD and do not accept an exact marketplace SHA. Plugin detail pages therefore label those commands as current-upstream and not verification-bound. If installation obtains another commit, that installed code is not covered by snapshot verification. Commit-bound installation cannot be guaranteed by the marketplace without exact-SHA support in SigmaOS.
 
 ### Contributor requirements
 

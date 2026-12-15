@@ -469,7 +469,7 @@ test("search relevance ranks exact names and IDs before prefixes and other match
   const context = (name, id) => pluginSearchContext({ name, id, tags: [] });
   const archy = context("Archy", "io.github.example.archy");
   const archyBar = context("Archy Bar", "example.archy-bar");
-  const sigmaosClock = context("SigmaOS Clock", "example.clock");
+  const sigmaosClock = context("SigmaOS Archy Clock", "example.clock");
   const unrelatedName = context("Weather", "example.weather");
   assert.equal(searchRelevanceTier(archy, "archy"), 0);
   assert.equal(searchRelevanceTier(archy, "io.github.example.archy"), 0);
@@ -1440,10 +1440,10 @@ test("entry modules and their shared dependency use one cache key", async () => 
     exploreJs: await readFile(new URL("site/assets/js/explore.js", root), "utf8"),
     exploreSearchJs: await readFile(new URL("site/assets/js/explore-search.js", root), "utf8"),
     readme: await readFile(new URL("README.md", root), "utf8"),
-    security: await readFile(new URL("SECURITY.md", root), "utf8"),
+    security: await readFile(new URL("docs/SECURITY.md", root), "utf8"),
     license: await readFile(new URL("LICENSE", root), "utf8"),
-    notice: await readFile(new URL("NOTICE.md", root), "utf8"),
-    thirdPartyNotices: await readFile(new URL("THIRD_PARTY_NOTICES.md", root), "utf8"),
+    notice: await readFile(new URL("docs/NOTICE.md", root), "utf8"),
+    thirdPartyNotices: await readFile(new URL("docs/THIRD_PARTY_NOTICES.md", root), "utf8"),
     rightsRequest: await readFile(new URL(".github/ISSUE_TEMPLATE/rights-request.yml", root), "utf8"),
     favicon: await readFile(new URL("site/favicon.svg", root), "utf8"),
   };
@@ -1500,8 +1500,8 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.index, /<\/nav>\s*<div id="catalog-view-toggle" class="catalog-view-toggle" hidden>\s*<button id="catalog-view-button" class="catalog-view-button" type="button" aria-controls="plugin-grid" aria-expanded="false">[\s\S]*id="catalog-view-label">Browse all plugins<[\s\S]*<span id="catalog-result-status" class="sr-only" role="status" aria-live="polite"><\/span>/);
   assert.doesNotMatch(files.index, /id="plugin-grid"[^>]*aria-live|id="page-announcement"|id="catalog-view-announcement"/);
   assert.match(files.index, /<div id="catalog-view-dock" class="catalog-view-dock" hidden>\s*<button id="catalog-view-dock-button" type="button">\s*<span id="catalog-view-dock-status">Showing all plugins<\/span>\s*<span class="catalog-view-dock-action">Show 9 per page/);
-  assert.match(files.index, /class="footer-status-link footer-maintainer"[\s\S]*<div class="footer-resource-links">[\s\S]*class="footer-status-link" href="https:\/\/github\.com\/AaryanSinghChauhan09\/sigmaos-plugin-marketplace\/blob\/main\/LICENSE"[\s\S]*MIT LICENSE[\s\S]*class="footer-status-link" href="https:\/\/github\.com\/AaryanSinghChauhan09\/sigmaos-plugin-marketplace"[\s\S]*GITHUB/);
-  assert.match(files.readme, /## License\s+\[MIT License\]\(LICENSE\) · \[Marketplace and third-party rights notice\]\(NOTICE\.md\)\s*$/);
+  assert.match(files.index, /class="footer-status-link footer-maintainer"[\s\S]*<div class="footer-resource-links">[\s\S]*class="footer-status-link" href="https:\/\/github\.com\/AaryanSinghChauhan09\/SigmaOS-plugin-marketplace-tools\/blob\/main\/LICENSE"[\s\S]*MIT LICENSE[\s\S]*class="footer-status-link" href="https:\/\/github\.com\/AaryanSinghChauhan09\/SigmaOS-plugin-marketplace-tools"[\s\S]*GITHUB/);
+  assert.match(files.readme, /## License\s+\[MIT License\]\(LICENSE\) · \[Marketplace and third-party rights notice\]\(docs\/NOTICE\.md\)\s*$/);
   assert.match(files.notice, /The \[MIT License\]\(LICENSE\) applies only to original source code and associated documentation authored for this marketplace/);
   assert.match(files.notice, /does not grant rights to plugin code, repositories, names, trademarks, logos, screenshots, previews, or other third-party content/);
   assert.match(files.notice, /The marketplace relies on each submitter's rights confirmation\. A listing does not transfer ownership, verify third-party rights, or imply endorsement/);
@@ -1566,8 +1566,8 @@ test("entry modules and their shared dependency use one cache key", async () => 
   assert.match(files.index, /id="search-terms"[^>]*aria-label="Active search terms"/);
   assert.match(files.index, /id="search-suggestions"[\s\S]*role="listbox"/);
   assert.match(files.index, /id="search-fish-preview"/);
-  const securityReportUrl = "https://github.com/AaryanSinghChauhan09/sigmaos-plugin-marketplace/security/advisories/new";
-  const verificationRequestUrl = "https://github.com/AaryanSinghChauhan09/sigmaos-plugin-marketplace/issues/new?template=verify-plugin.yml";
+  const securityReportUrl = "https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/security/advisories/new";
+  const verificationRequestUrl = "https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/issues/new?template=verify-plugin.yml";
   assert.ok(files.pluginJs.includes(`const securityReportUrl = "${securityReportUrl}";`));
   assert.ok(files.pluginJs.includes(`const verificationRequestUrl = "${verificationRequestUrl}";`));
   const longSecurityNoticeStart = "Community plugins are developed and maintained by independent third parties.";
@@ -3135,16 +3135,16 @@ test("shared submission rules stay aligned with the public issue form", async ()
   const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
   assert.match(
     readme,
-    /\[CLI and AI submission guide\]\(SUBMISSION\.md\)/,
+    /\[CLI and AI submission guide\]\(docs\/SUBMISSION\.md\)/,
   );
   assert.match(readme, /Choose a category and one to three tags/);
-  assert.match(readme, /\[security policy and baseline\]\(SECURITY\.md#automated-security-baseline\)/i);
+  assert.match(readme, /\[security policy and baseline\]\(docs\/SECURITY\.md#automated-security-baseline\)/i);
   assert.match(
     readme,
     /Interface design inspired by \[bjarneo\][\s\S]*\[ContextOwl developer documentation\]\(https:\/\/developer\.contextowl\.co\/docs\/platform\/cli\)/,
   );
 
-  const guide = await readFile(new URL("../SUBMISSION.md", import.meta.url), "utf8");
+  const guide = await readFile(new URL("../docs/SUBMISSION.md", import.meta.url), "utf8");
   const guideCategoryList = guide.match(
     /Choose one category:\n\n([\s\S]*?)\n\nChoose one to three tags:/,
   )?.[1];
@@ -3187,7 +3187,7 @@ test("shared submission rules stay aligned with the public issue form", async ()
   assert.match(guide, /failure handler leaves `approved-and-verified` unchanged/);
   assert.match(guide, /\[security policy and baseline\]\(SECURITY\.md#automated-security-baseline\)/i);
 
-  const baselineGuide = await readFile(new URL("../SECURITY.md", import.meta.url), "utf8");
+  const baselineGuide = await readFile(new URL("../docs/SECURITY.md", import.meta.url), "utf8");
   for (const requirement of [
     "This is not a security audit, certification, warranty, or endorsement.",
     "passed",

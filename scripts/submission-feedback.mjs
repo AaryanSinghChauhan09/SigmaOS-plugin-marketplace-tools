@@ -18,7 +18,7 @@ const feedback = Object.freeze({
   },
   "submission-fields-invalid": {
     reason: "The submission fields are missing, reordered, or malformed.",
-    action: "Restore all six headings in the order shown in `SUBMISSION.md`, then edit the issue to retry.",
+    action: "Restore all six headings in the order shown in `docs/SUBMISSION.md`, then edit the issue to retry.",
   },
   "submission-repository-invalid": {
     reason: "The repository URL must be a public GitHub repository root URL.",
@@ -180,7 +180,7 @@ function contextualFeedback(error) {
     return code === "submission-field-missing"
       ? {
           reason: `The submission is missing the required “${heading}” field.`,
-          action: "Restore the field in the order shown in `SUBMISSION.md`, then edit the issue to retry.",
+          action: "Restore the field in the order shown in `docs/SUBMISSION.md`, then edit the issue to retry.",
         }
       : {
           reason: `The submission repeats the “${heading}” field.`,

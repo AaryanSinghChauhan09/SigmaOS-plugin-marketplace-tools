@@ -1,10 +1,10 @@
-# Omarchy Plugin Marketplace Plan
+# SigmaOS Plugin Marketplace Plan
 
 > This is the living implementation and security roadmap. The code, tests, workflows, `AGENTS.md`, and public security documentation remain authoritative when behavior differs from this document.
 
 ## Purpose
 
-The Omarchy Plugin Marketplace helps users discover and install community plugins while keeping publication, verification, and security decisions transparent.
+The SigmaOS Plugin Marketplace helps users discover and install community plugins while keeping publication, verification, and security decisions transparent.
 
 The marketplace is designed to remain simple to operate:
 
@@ -244,16 +244,16 @@ The marketplace now treats snapshot verification, upstream activity, and install
 - current-upstream install actions explicitly state that they are mutable and not verification-bound; and
 - a security-bound update workflow scans, approves, tests, publishes, and deploys a new exact marketplace snapshot while retaining superseded evidence.
 
-Commit-bound installation remains externally blocked because current `omarchy plugin add` and `omarchy plugin update` do not accept an exact full SHA. The marketplace must not invent unsupported command flags or imply that mutable branch HEAD is covered.
+Commit-bound installation remains externally blocked because current `sigmaos plugin add` and `sigmaos plugin update` do not accept an exact full SHA. The marketplace must not invent unsupported command flags or imply that mutable branch HEAD is covered.
 
-Remaining work if Omarchy later provides exact-SHA support:
+Remaining work if SigmaOS later provides exact-SHA support:
 
 - generate and validate commit-bound installation and update commands;
 - verify archive or downloaded-content hashes where supported;
 - prefer the exact promoted marketplace snapshot for installation; and
 - preserve a safe migration path for already installed mutable checkouts.
 
-**Exit criterion:** currently satisfied through explicit non-bound installation disclosure and fail-closed update presentation. The stronger commit-bound path becomes available only when Omarchy exposes a suitable interface.
+**Exit criterion:** currently satisfied through explicit non-bound installation disclosure and fail-closed update presentation. The stronger commit-bound path becomes available only when SigmaOS exposes a suitable interface.
 
 ### Goal 3 — Verify the reachable dependency and acquisition closure
 
@@ -374,7 +374,7 @@ Provenance confirms origin and integrity. It must not be described as proof of s
 
 Static analysis cannot reliably detect every malicious behavior or vulnerability. The strongest long-term protection is to limit what a plugin can do when users run it.
 
-Evaluate with the Omarchy/plugin-manager architecture:
+Evaluate with the SigmaOS/plugin-manager architecture:
 
 - unprivileged installation and execution by default;
 - restricted filesystem access;

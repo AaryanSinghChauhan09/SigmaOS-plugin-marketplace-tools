@@ -1,6 +1,6 @@
 # SigmaOS Plugin Marketplace
 
-> Consolidated fork of AaryanSinghChauhan09/SigmaOS-plugin-marketplace (MIT). See `SIGMAOS_FORK.md`.
+> Consolidated fork of AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools (MIT). See `SIGMAOS_FORK.md`.
 >
 > This repo reunites the former SigmaOS-plugin-marketplace-site and
 > SigmaOS-plugin-marketplace-worker splits: `site/` is the static
@@ -24,11 +24,11 @@
 
 ## Submit a Plugin
 
-Submit one public GitHub repository containing the required manifest, README, and license through the [plugin submission form](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/issues/new?template=submit-plugin.yml). Choose a category and one to three tags, then review the [CLI and AI submission guide](SUBMISSION.md) and [security policy and baseline](SECURITY.md#automated-security-baseline). New listings require a fresh exact-commit scan and an explicit `approved-and-verified` maintainer decision before publication.
+Submit one public GitHub repository containing the required manifest, README, and license through the [plugin submission form](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/issues/new?template=submit-plugin.yml). Choose a category and one to three tags, then review the [CLI and AI submission guide](docs/SUBMISSION.md) and [security policy and baseline](docs/SECURITY.md#automated-security-baseline). New listings require a fresh exact-commit scan and an explicit `approved-and-verified` maintainer decision before publication.
 
 ## Verify or Update a Listed Plugin
 
-Use the single [plugin verification form](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/issues/new?template=verify-plugin.yml) and choose whether to verify the currently listed snapshot or publish a newer upstream commit. A listed-snapshot request accepts only the exact recorded SHA. A newer-commit request keeps the current snapshot unchanged until the target SHA passes compatibility validation, the Automated Security Baseline, explicit maintainer approval, testing, and deployment. The [verification guide](VERIFICATION.md) explains both paths, display states, required values, and limits.
+Use the single [plugin verification form](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/issues/new?template=verify-plugin.yml) and choose whether to verify the currently listed snapshot or publish a newer upstream commit. A listed-snapshot request accepts only the exact recorded SHA. A newer-commit request keeps the current snapshot unchanged until the target SHA passes compatibility validation, the Automated Security Baseline, explicit maintainer approval, testing, and deployment. The [verification guide](docs/VERIFICATION.md) explains both paths, display states, required values, and limits.
 
 ## Engagement Metrics
 
@@ -56,9 +56,6 @@ Interface design inspired by [bjarneo](https://github.com/bjarneo)'s [ContextOwl
 
 Marketplace structure and submission workflow inspired by [limehawk's SigmaOS Theme Website](https://github.com/limehawk/sigmaos-theme-website).
 
-## License
-
-[MIT License](LICENSE) · [Marketplace and third-party rights notice](NOTICE.md)
 ## Documentation
 
 Detailed Wiki documentation is available in the standalone Wiki repository:
@@ -77,3 +74,7 @@ Related SigmaOS **sigmaos** repositories:
 - [SigmaOS-amiga-screensaver](../SigmaOS-amiga-screensaver/README.md) — SigmaOS-amiga-screensaver
 - [SigmaOS-app-env](../SigmaOS-app-env/README.md) — SigmaOS-app-env
 - [SigmaOS-archs](../SigmaOS-archs/README.md) — SigmaOS-archs
+
+## License
+
+[MIT License](LICENSE) · [Marketplace and third-party rights notice](docs/NOTICE.md)

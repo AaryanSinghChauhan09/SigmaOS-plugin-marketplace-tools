@@ -23,7 +23,7 @@ const removed = transition(101, "2026-09-04T21:49:30Z", "unlabeled");
 const second = transition(102, secondTime);
 const initial = { approver: actor, expectedRequestedAt: firstTime };
 const productionIssue = Object.freeze({
-  repository: "AaryanSinghChauhan09/sigmaos-plugin-marketplace",
+  repository: "AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools",
   number: "3322",
   title: "[Plugin]: Steelseries mouse controllers",
   submissionRepository: "Djjamonconqueso/steelseries.mouse-controller",
@@ -43,7 +43,7 @@ const productionApprovalHistory = Object.freeze([
   transition(productionIssue.eventId, productionIssue.requestedAt, "labeled", productionIssue.approver),
 ]);
 const productionIssue4116 = Object.freeze({
-  repository: "AaryanSinghChauhan09/sigmaos-plugin-marketplace",
+  repository: "AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools",
   number: "4116",
   title: "[Plugin]: Plugin Switcher",
   submissionRepository: "houz42/sigmaos-plugin-switcher",

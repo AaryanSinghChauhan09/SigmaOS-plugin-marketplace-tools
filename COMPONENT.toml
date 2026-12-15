@@ -2,7 +2,7 @@
 name = "plugin-marketplace-tools"
 id = "sigmaos-plugin-marketplace-tools"
 kind = "component"
-license = "GPL-3.0-or-later"
+license = "MIT"
 
 [component.metadata]
 category = "sigmaos"

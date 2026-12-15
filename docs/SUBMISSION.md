@@ -1,6 +1,6 @@
 # Submit a plugin from the CLI or an AI agent
 
-Use this guide to submit a public Omarchy plugin repository without the GitHub issue form. The marketplace applies the `submission` label and starts validation when the title and body match the format below.
+Use this guide to submit a public SigmaOS plugin repository without the GitHub issue form. The marketplace applies the `submission` label and starts validation when the title and body match the format below.
 
 ## Check the repository
 
@@ -10,12 +10,12 @@ Before submitting, confirm that the repository:
 - Contains one plugin with `manifest.json` in the repository root
 - Contains a root README with installation and removal instructions
 - Contains a root license file and documents external dependencies
-- Uses a globally unique plugin ID outside the reserved `omarchy.*` namespace
+- Uses a globally unique plugin ID outside the reserved `sigmaos.*` namespace
 - Optionally contains one root preview named `preview.png`, `preview.jpg`, `preview.jpeg`, `preview.webp`, or `preview.avif`
 
 The marketplace removes preview metadata and generates optimized card and detail images automatically. Normal screenshots need no manual resizing or compression. Preview input is limited to 50 MB and 40 megapixels to protect the build runner from malformed or exceptionally large images.
 
-Marketplace validation checks repository structure and Omarchy Quattro compatibility. It is not a security review, and plugins run as unsandboxed upstream code.
+Marketplace validation checks repository structure and SigmaOS Quattro compatibility. It is not a security review, and plugins run as unsandboxed upstream code.
 
 Plugin IDs are permanent marketplace identifiers and must be unique across all repositories, not only within your repository. IDs from retired or renamed listings remain unavailable and cannot be reused. Prefer a namespaced lowercase ID such as `io.github.yourname.plugin-name`. Before submission, search the marketplace for the intended ID. If you change it, also update commands and documentation that reference the old ID.
 
@@ -59,7 +59,7 @@ You may suggest one missing reusable tag under `Suggest a missing tag`. Reviewer
 Create a temporary issue body:
 
 ```bash
-cat > /tmp/omarchy-plugin-submission.md <<'EOF'
+cat > /tmp/sigmaos-plugin-submission.md <<'EOF'
 ### Repository URL
 
 https://github.com/your_github_name/your_plugin_repository
@@ -104,12 +104,12 @@ Review every checklist statement. Submit only if all five statements are true, t
 Create the issue with an authenticated [GitHub CLI](https://cli.github.com/):
 
 ```bash
-${EDITOR:-vi} /tmp/omarchy-plugin-submission.md
+${EDITOR:-vi} /tmp/sigmaos-plugin-submission.md
 
 gh issue create \
-  --repo omacom/omarchy-plugin-marketplace \
+  --repo AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools \
   --title "[Plugin]: plugin_name" \
-  --body-file /tmp/omarchy-plugin-submission.md
+  --body-file /tmp/sigmaos-plugin-submission.md
 ```
 
 Replace `plugin_name` with the plugin's human-readable name. Run `gh auth login` first if the GitHub CLI is not authenticated.
@@ -141,10 +141,10 @@ If no automated validation comment appears, edit the existing issue and verify t
 
 ## Update an existing listing
 
-Use the single [**Plugin verification** issue form](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml), select **Verify and publish a newer upstream commit**, and enter the exact existing plugin ID, repository root URL, and full 40-character SHA of current repository HEAD. The update must preserve the configured plugin ID set; multi-plugin sources are promoted source-wide.
+Use the single [**Plugin verification** issue form](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/issues/new?template=verify-plugin.yml), select **Verify and publish a newer upstream commit**, and enter the exact existing plugin ID, repository root URL, and full 40-character SHA of current repository HEAD. The update must preserve the configured plugin ID set; multi-plugin sources are promoted source-wide.
 
 Compatibility validation and the Automated Security Baseline run against that exact commit without executing community code. The existing snapshot remains unchanged while the update is pending. A write-authorized maintainer applies `approved-and-verified` only after reviewing the current bot reports. Publication rescans the same commit and requires exact repository, plugin-set, policy, outcome, finding, capability, report, event, and reviewer binding. Selectively blocking findings and scan failures block promotion; non-selectively-blocking findings require exact maintainer attestation. A successful update atomically replaces the current marketplace snapshot and canonical evidence while retaining the superseded evidence in registry history.
 
 ## Verify an existing snapshot
 
-Use the same [**Plugin verification** issue form](https://github.com/omacom/omarchy-plugin-marketplace/issues/new?template=verify-plugin.yml) and select **Verify the currently listed snapshot** for the commit already recorded by the listing. The request must identify the existing plugin ID, repository, and full `listingValidatedCommit` exactly. This path reruns the static baseline only for that recorded commit. A complete `passed` result with no findings or review capabilities publishes snapshot verification automatically. A write-authorized maintainer may also apply `maintainer-verified` after reviewing a bot-authored `review-required` report; publication then requires an exact match between that report and a fresh scan. For a different current HEAD commit, select the newer-upstream action in the same form. Findings, scan failures, stale evidence, and mismatches remain `Unverified`; this is not a claim that the plugin is malicious. Read [Plugin Verification](VERIFICATION.md) for the complete status definition, process, display states, and installation boundary.
+Use the same [**Plugin verification** issue form](https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/issues/new?template=verify-plugin.yml) and select **Verify the currently listed snapshot** for the commit already recorded by the listing. The request must identify the existing plugin ID, repository, and full `listingValidatedCommit` exactly. This path reruns the static baseline only for that recorded commit. A complete `passed` result with no findings or review capabilities publishes snapshot verification automatically. A write-authorized maintainer may also apply `maintainer-verified` after reviewing a bot-authored `review-required` report; publication then requires an exact match between that report and a fresh scan. For a different current HEAD commit, select the newer-upstream action in the same form. Findings, scan failures, stale evidence, and mismatches remain `Unverified`; this is not a claim that the plugin is malicious. Read [Plugin Verification](VERIFICATION.md) for the complete status definition, process, display states, and installation boundary.

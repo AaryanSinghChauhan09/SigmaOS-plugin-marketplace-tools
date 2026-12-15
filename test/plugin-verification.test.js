@@ -1683,10 +1683,10 @@ test("verification issue, workflow, and documentation preserve automatic publica
     readFile(new URL(".github/ISSUE_TEMPLATE/verify-plugin.yml", root), "utf8"),
     readFile(new URL(".github/workflows/verify-plugin.yml", root), "utf8"),
     readFile(new URL(".github/workflows/route-issue-automation.yml", root), "utf8"),
-    readFile(new URL("VERIFICATION.md", root), "utf8"),
-    readFile(new URL("SECURITY.md", root), "utf8"),
+    readFile(new URL("docs/VERIFICATION.md", root), "utf8"),
+    readFile(new URL("docs/SECURITY.md", root), "utf8"),
     readFile(new URL("README.md", root), "utf8"),
-    readFile(new URL("SUBMISSION.md", root), "utf8"),
+    readFile(new URL("docs/SUBMISSION.md", root), "utf8"),
   ]);
   const readmeNavSpecs = [
     { name: "develop.png", sourceWidth: 416, sourceHeight: 160, displayWidth: 104 },
@@ -1811,7 +1811,7 @@ test("verification issue, workflow, and documentation preserve automatic publica
     assert.match(document, /not a security audit/i);
     assert.match(document, /Unverified/);
   }
-  const requestUrl = "https://github.com/AaryanSinghChauhan09/sigmaos-plugin-marketplace/issues/new?template=verify-plugin.yml";
+  const requestUrl = "https://github.com/AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools/issues/new?template=verify-plugin.yml";
   assert.match(guide, new RegExp(requestUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(readme, new RegExp(requestUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(submissionGuide, new RegExp(requestUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));

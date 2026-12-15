@@ -51574,7 +51574,7 @@
       }
     },
     {
-      "repo": "https://github.com/alkevintan/AaryanSinghChauhan09",
+      "repo": "https://github.com/alkevintan/sigmaos",
       "type": "plugin-source",
       "addedAt": "2026-08-22",
       "listedAt": "2026-08-22T01:33:23.389Z",
@@ -51584,9 +51584,9 @@
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
         "version": "3",
-        "repository": "alkevintan/AaryanSinghChauhan09",
+        "repository": "alkevintan/sigmaos",
         "pluginIds": [
-          "com.aktivesolutions.AaryanSinghChauhan09"
+          "com.aktivesolutions.sigmaos"
         ],
         "commit": "d3baa1aed86ef3d0db0ebf585d78a0637dacaf9e",
         "checkedAt": "2026-08-22T01:33:23.368Z",
@@ -51602,9 +51602,9 @@
       },
       "maintainerVerificationReview": {
         "schemaVersion": 1,
-        "repository": "alkevintan/AaryanSinghChauhan09",
+        "repository": "alkevintan/sigmaos",
         "pluginIds": [
-          "com.aktivesolutions.AaryanSinghChauhan09"
+          "com.aktivesolutions.sigmaos"
         ],
         "commit": "d3baa1aed86ef3d0db0ebf585d78a0637dacaf9e",
         "baselineVersion": "3",
@@ -51625,7 +51625,7 @@
         "reviewer": "ryanrhughes"
       },
       "plugins": {
-        "com.aktivesolutions.AaryanSinghChauhan09": {
+        "com.aktivesolutions.sigmaos": {
           "category": "Productivity",
           "tags": [
             "quickshell",
@@ -303545,7 +303545,7 @@
       }
     },
     {
-      "repo": "https://github.com/ozdil/sigmaos-AaryanSinghChauhan09-news",
+      "repo": "https://github.com/ozdil/sigmaos-news",
       "type": "plugin-source",
       "addedAt": "2026-10-02",
       "listedAt": "2026-10-02T03:06:40.116Z",
@@ -303555,9 +303555,9 @@
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
         "version": "3",
-        "repository": "ozdil/sigmaos-AaryanSinghChauhan09-news",
+        "repository": "ozdil/sigmaos-news",
         "pluginIds": [
-          "ozdil.AaryanSinghChauhan09-news"
+          "ozdil.sigmaos-news"
         ],
         "commit": "7bb70f88e98b60239c2d4934d09f5386a9364e91",
         "checkedAt": "2026-10-13T20:25:18.192Z",
@@ -303567,7 +303567,7 @@
         "capabilities": []
       },
       "plugins": {
-        "ozdil.AaryanSinghChauhan09-news": {
+        "ozdil.sigmaos-news": {
           "category": "System",
           "tags": [
             "bar",
@@ -303590,9 +303590,9 @@
           "automatedSecurityBaseline": {
             "schemaVersion": 1,
             "version": "3",
-            "repository": "ozdil/sigmaos-AaryanSinghChauhan09-news",
+            "repository": "ozdil/sigmaos-news",
             "pluginIds": [
-              "ozdil.AaryanSinghChauhan09-news"
+              "ozdil.sigmaos-news"
             ],
             "commit": "f50c7bcf4fd397a497d0e09449830bb53201a9b5",
             "checkedAt": "2026-10-02T03:06:39.975Z",
@@ -350247,7 +350247,7 @@
       ]
     },
     {
-      "repo": "https://github.com/tilman-schieber/AaryanSinghChauhan09pose",
+      "repo": "https://github.com/tilman-schieber/sigmaospose",
       "type": "plugin-source",
       "addedAt": "2026-10-11",
       "listedAt": "2026-10-11T11:08:56.423Z",
@@ -350257,9 +350257,9 @@
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
         "version": "3",
-        "repository": "tilman-schieber/AaryanSinghChauhan09pose",
+        "repository": "tilman-schieber/sigmaospose",
         "pluginIds": [
-          "io.github.tilman-schieber.AaryanSinghChauhan09pose"
+          "io.github.tilman-schieber.sigmaospose"
         ],
         "commit": "591823189708f01a84343467ca26932530e4e519",
         "checkedAt": "2026-10-11T11:08:56.284Z",
@@ -350269,7 +350269,7 @@
         "capabilities": []
       },
       "plugins": {
-        "io.github.tilman-schieber.AaryanSinghChauhan09pose": {
+        "io.github.tilman-schieber.sigmaospose": {
           "category": "Productivity",
           "tags": [
             "hyprland",
@@ -354240,7 +354240,7 @@
       }
     },
     {
-      "repo": "https://github.com/lAvArt/AaryanSinghChauhan09mand",
+      "repo": "https://github.com/lAvArt/sigmaosmand",
       "type": "plugin-source",
       "addedAt": "2026-10-12",
       "listedAt": "2026-10-12T17:23:07.814Z",
@@ -354252,7 +354252,7 @@
         "version": "3",
         "repository": "lavart/AaryanSinghChauhan09mand",
         "pluginIds": [
-          "io.github.lavart.AaryanSinghChauhan09mand"
+          "io.github.lavart.sigmaosmand"
         ],
         "commit": "a5bb9f0e72b1373e7ac1c8fe1113c9307094c8c0",
         "checkedAt": "2026-10-12T17:23:07.735Z",
@@ -354262,7 +354262,7 @@
         "capabilities": []
       },
       "plugins": {
-        "io.github.lavart.AaryanSinghChauhan09mand": {
+        "io.github.lavart.sigmaosmand": {
           "category": "Desktop",
           "tags": [
             "ai",
@@ -394162,7 +394162,7 @@
       ]
     },
     {
-      "repo": "https://github.com/leewynne/AaryanSinghChauhan09bat",
+      "repo": "https://github.com/leewynne/sigmaosbat",
       "type": "plugin-source",
       "addedAt": "2026-10-27",
       "listedAt": "2026-10-27T23:43:38.396Z",
@@ -394172,9 +394172,9 @@
       "automatedSecurityBaseline": {
         "schemaVersion": 1,
         "version": "3",
-        "repository": "leewynne/AaryanSinghChauhan09bat",
+        "repository": "leewynne/sigmaosbat",
         "pluginIds": [
-          "leewynne.AaryanSinghChauhan09bat"
+          "leewynne.sigmaosbat"
         ],
         "commit": "a32654f0b76d0c69c1342c2e3b1f4cca63d2670c",
         "checkedAt": "2026-10-27T23:43:38.250Z",
@@ -394184,7 +394184,7 @@
         "capabilities": []
       },
       "plugins": {
-        "leewynne.AaryanSinghChauhan09bat": {
+        "leewynne.sigmaosbat": {
           "category": "Widgets",
           "tags": [
             "bar"
