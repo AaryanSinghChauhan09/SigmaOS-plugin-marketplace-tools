@@ -227,3 +227,7 @@ A change is complete when:
 - Commit, push, and deployment status are reported accurately
 
 Update this file when a durable architecture, design, workflow, or maintainer decision changes.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-plugin-marketplace-tools-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
