@@ -1,6 +1,6 @@
 ---
 name: sigmaos-plugin-marketplace-tools-maintenance
-description: Maintain SigmaOS-plugin-marketplace-tools (sigmaos): Maintain SigmaOS-plugin-marketplace-tools implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-plugin-marketplace-tools (sigmaos): Maintain SigmaOS-plugin-marketplace-tools implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-plugin-marketplace-tools Maintenance & Parity Skill
