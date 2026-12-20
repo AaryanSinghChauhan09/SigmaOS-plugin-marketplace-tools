@@ -1,4 +1,4 @@
-# Repository guidelines
+# AGENTS.md — SigmaOS-plugin-marketplace-tools
 
 This file defines the working rules for the entire repository. Use it as the default context for future changes. Follow a direct user instruction when it conflicts with this file. Communicate with the maintainer in German unless they request another language. Keep source code, interface copy, and public project documentation in English.
 
