@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS -plugin-marketplace-tools component
+- **Description:** SigmaOS Plugins marketplace — community plugin discovery, inspection, and install site
 - **Working State:** **Implemented (Tests Missing/Unverified)**
 - **Component Metadata:** Name `plugin-marketplace-tools` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
