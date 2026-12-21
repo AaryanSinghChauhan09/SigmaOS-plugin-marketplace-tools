@@ -1,7 +1,5 @@
 # SigmaOS-plugin-marketplace-tools
 
-> Consolidated fork of AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-plugin-marketplace-tools` is a SigmaOS component repository. It follows the fleet-wide

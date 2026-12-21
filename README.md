@@ -1,6 +1,5 @@
 # SigmaOS Plugin Marketplace
 
-> Consolidated fork of AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools (MIT). See `SIGMAOS_FORK.md`.
 >
 > This repo reunites the former SigmaOS-plugin-marketplace-site and
 > SigmaOS-plugin-marketplace-worker splits: `site/` is the static

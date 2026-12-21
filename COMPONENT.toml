@@ -1,6 +1,6 @@
 [component]
 name = "plugin-marketplace-tools"
-description = "> Consolidated fork of AaryanSinghChauhan09/SigmaOS-plugin-marketplace-tools (MIT). See `SIGMAOS_FORK.md`"
+description = "SigmaOS Plugins marketplace — community plugin discovery, inspection, and install site"
 id = "sigmaos-plugin-marketplace-tools"
 kind = "component"
 license = "MIT"
