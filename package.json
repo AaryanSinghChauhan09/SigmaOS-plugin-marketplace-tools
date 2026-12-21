@@ -15,5 +15,6 @@
   },
   "devDependencies": {
     "sharp": "0.35.3"
-  }
+  },
+  "description": "SigmaOS Plugins marketplace â community plugin discovery, inspection, and install site"
 }
