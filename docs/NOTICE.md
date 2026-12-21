@@ -1,6 +1,6 @@
 # Marketplace and Third-Party Rights Notice
 
-The [MIT License](LICENSE) applies only to original source code and associated documentation authored for this marketplace, except where a file states otherwise. It does not grant rights to plugin code, repositories, names, trademarks, logos, screenshots, previews, or other third-party content. Those materials remain subject to the licenses and rights of their respective owners.
+The [MIT License](../LICENSE) applies only to original source code and associated documentation authored for this marketplace, except where a file states otherwise. It does not grant rights to plugin code, repositories, names, trademarks, logos, screenshots, previews, or other third-party content. Those materials remain subject to the licenses and rights of their respective owners.
 
 Marketplace listings may link to third-party repositories and cache optimized copies of submitted preview assets. The marketplace relies on each submitter's rights confirmation. A listing does not transfer ownership, verify third-party rights, or imply endorsement. Submitters remain responsible for their code, assets, documentation, and associated rights.
 
