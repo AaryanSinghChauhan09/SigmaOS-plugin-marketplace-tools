@@ -1,6 +1,6 @@
 # SigmaOS-plugin-marketplace-tools Component Wiki
 
-SigmaOS SigmaOS-plugin-marketplace-tools component
+SigmaOS Plugins marketplace — community plugin discovery, inspection, and install site
 
 ## Overview
 
