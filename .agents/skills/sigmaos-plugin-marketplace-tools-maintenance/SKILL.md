@@ -26,7 +26,7 @@ Use this skill whenever modifying `SigmaOS-plugin-marketplace-tools` code, tests
 ## 2. Current Status
 
 - **Working State:** Implemented — see STATUS.md
-- **Maturity:** Unspecified
+- **Maturity:** implemented
 - **Test Evidence:** see STATUS.md for verification evidence
 - **Next Milestone:** See STATUS.md §1 and wiki REMAINING_WORK.md backlog
 - **CI Workflows:** approve-submission.yml, delist-plugins.yml, deploy-pages.yml, provision-labels.yml, refresh-catalog.yml, route-issue-automation.yml, validate-plugin-update.yml, validate-submission.yml, verify-plugin.yml, verify.yml
