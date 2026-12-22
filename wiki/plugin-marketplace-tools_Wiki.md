@@ -6,7 +6,7 @@ SigmaOS Plugins marketplace — community plugin discovery, inspection, and inst
 
 SigmaOS-plugin-marketplace-tools is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-plugin-marketplace-tools`
 
 **Depends on:** (none)
 

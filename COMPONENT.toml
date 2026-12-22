@@ -10,5 +10,9 @@ category = "sigmaos"
 branch = "main"
 docs = "github-wiki"
 
+[contract]
+provides = ["sigmaos-plugin-marketplace-tools"]
+depends_on = []
+
 [maturity]
 status = "implemented"
