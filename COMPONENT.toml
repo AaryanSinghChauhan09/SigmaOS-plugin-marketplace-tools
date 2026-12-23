@@ -1,5 +1,5 @@
 [component]
-name = "plugin-marketplace-tools"
+name = "SigmaOS-plugin-marketplace-tools"
 description = "SigmaOS Plugins marketplace — community plugin discovery, inspection, and install site"
 id = "sigmaos-plugin-marketplace-tools"
 kind = "component"
