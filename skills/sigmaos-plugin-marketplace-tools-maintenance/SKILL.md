@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-plugin-marketplace-tools` code, tests
 | **Language** | unknown |
 | **License** | MIT |
 | **Tier** | Not declared in COMPONENT.toml |
-| **Provides** | None declared |
+| **Provides** | "sigmaos-plugin-marketplace-tools" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
