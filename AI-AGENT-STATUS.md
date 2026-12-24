@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-plugin-marketplace-tools
-- **Description:** SigmaOS Plugins marketplace — community plugin discovery, inspection, and install site
+- **Description:** Plugins marketplace — community plugin discovery, inspection, and install site
 - **Implementation:** 1 shell script(s), ~79 LOC
 - **Language:** shell · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 10
 - **Last commit:** chore(manifest): backfill language field (2026-12-23)
-- **Working tree:** clean
+- **Working tree:** 4 uncommitted change(s)
 
 ## Connection status
 
